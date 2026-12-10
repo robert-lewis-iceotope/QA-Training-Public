@@ -1,6 +1,7 @@
 import contextlib
 import csv
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,67 @@ from review_sales import main
 
 
 class ReviewSalesOutputTests(unittest.TestCase):
+    def test_config_controls_default_paths_and_cleaning(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            input_path = root / "orders.csv"
+            input_path.write_text(
+                "Date,Quantity,Unit Price,Region,Product\n"
+                '02/01/2025,two,"$1,200.0",north,custom item\n',
+                encoding="utf-8",
+            )
+            config_path = root / "review_sales_config.json"
+            config_path.write_text(
+                json.dumps(
+                    {
+                        "input": {
+                            "file": "orders.csv",
+                            "encodings": [
+                                {"name": "utf-8-sig", "label": "UTF-8"}
+                            ],
+                        },
+                        "output": {
+                            "directory": "reports",
+                            "file_suffix": "_normalized",
+                            "summary_extension": ".report",
+                            "timestamp_format": "%Y%m%d",
+                            "encoding": "utf-8",
+                        },
+                        "cleaning": {
+                            "date_formats": ["%m/%d/%Y"],
+                            "quantity_words": {"two": "2"},
+                            "canonical_values": {"custom item": "Custom Item"},
+                            "title_case_fields": ["region", "product"],
+                        },
+                        "currency_symbol": "$",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            stdout = io.StringIO()
+            with patch(
+                "sys.argv",
+                ["review_sales.py", "--config", str(config_path)],
+            ), contextlib.redirect_stdout(stdout):
+                self.assertEqual(main(), 0)
+
+            output_dir = root / "reports"
+            cleaned_files = list(output_dir.glob("*.csv"))
+            summary_files = list(output_dir.glob("*.report"))
+            self.assertEqual(len(cleaned_files), 1)
+            self.assertEqual(len(summary_files), 1)
+
+            with cleaned_files[0].open(encoding="utf-8", newline="") as csv_file:
+                cleaned_row = next(csv.DictReader(csv_file))
+            self.assertEqual(cleaned_row["Date"], "2025-02-01")
+            self.assertEqual(cleaned_row["Quantity"], "2")
+            self.assertEqual(cleaned_row["Unit Price"], "1200.00")
+            self.assertEqual(cleaned_row["Region"], "North")
+            self.assertEqual(cleaned_row["Product"], "Custom Item")
+            self.assertIn("Sales value from 1 valid row(s): $2,400.00",
+                          summary_files[0].read_text(encoding="utf-8"))
+
     def test_defaults_output_folder_to_input_folder(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             input_path = Path(temp_dir) / "orders.csv"

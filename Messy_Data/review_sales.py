@@ -1,6 +1,8 @@
 import argparse
+import codecs
 import csv
 import io
+import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -10,20 +12,106 @@ from pathlib import Path
 from uuid import uuid4
 
 
-DATE_FORMATS = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y")
-QUANTITY_WORDS = {"zero": "0", "one": "1", "two": "2", "three": "3"}
-CANONICAL_VALUES = {
-    "usb-c dock": "USB-C Dock",
-    "usb c dock": "USB-C Dock",
-}
+DEFAULT_CONFIG_FILE = Path(__file__).with_name("review_sales_config.json")
+
+
+def load_config(path):
+    try:
+        config = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError(f"Could not read config file {path}: {error}") from error
+
+    required_sections = {"input", "output", "cleaning", "currency_symbol"}
+    if not isinstance(config, dict) or set(config) != required_sections:
+        raise ValueError(
+            "Config must contain exactly: input, output, cleaning, currency_symbol."
+        )
+
+    input_config = config["input"]
+    output_config = config["output"]
+    cleaning_config = config["cleaning"]
+    if not isinstance(input_config, dict) or set(input_config) != {
+        "file", "encodings"
+    }:
+        raise ValueError("Config input must contain file and encodings.")
+    if not isinstance(output_config, dict) or set(output_config) != {
+        "directory", "file_suffix", "summary_extension", "timestamp_format",
+        "encoding",
+    }:
+        raise ValueError(
+            "Config output must contain directory, file_suffix, "
+            "summary_extension, timestamp_format, and encoding."
+        )
+    if not isinstance(cleaning_config, dict) or set(cleaning_config) != {
+        "date_formats", "quantity_words", "canonical_values", "title_case_fields"
+    }:
+        raise ValueError(
+            "Config cleaning must contain date_formats, quantity_words, "
+            "canonical_values, and title_case_fields."
+        )
+
+    if not isinstance(input_config["file"], str) or not input_config["file"]:
+        raise ValueError("Config input.file must be a non-empty path.")
+    if not isinstance(input_config["encodings"], list) or not input_config["encodings"]:
+        raise ValueError("Config input.encodings must be a non-empty list.")
+    for encoding in input_config["encodings"]:
+        if (
+            not isinstance(encoding, dict)
+            or set(encoding) != {"name", "label"}
+            or not all(isinstance(encoding[key], str) and encoding[key]
+                       for key in ("name", "label"))
+        ):
+            raise ValueError(
+                "Each input encoding must contain non-empty name and label strings."
+            )
+        try:
+            codecs.lookup(encoding["name"])
+        except LookupError as error:
+            raise ValueError(
+                f"Unsupported input encoding: {encoding['name']}"
+            ) from error
+    if output_config["directory"] is not None and not isinstance(
+        output_config["directory"], str
+    ):
+        raise ValueError("Config output.directory must be a path string or null.")
+    for key in ("file_suffix", "summary_extension", "timestamp_format", "encoding"):
+        if not isinstance(output_config[key], str) or not output_config[key]:
+            raise ValueError(f"Config output.{key} must be a non-empty string.")
+    try:
+        codecs.lookup(output_config["encoding"])
+    except LookupError as error:
+        raise ValueError(
+            f"Unsupported output encoding: {output_config['encoding']}"
+        ) from error
+    for key in ("date_formats", "title_case_fields"):
+        if (
+            not isinstance(cleaning_config[key], list)
+            or any(not isinstance(value, str) or not value
+                   for value in cleaning_config[key])
+        ):
+            raise ValueError(f"Config cleaning.{key} must be a list of strings.")
+    for key in ("quantity_words", "canonical_values"):
+        if (
+            not isinstance(cleaning_config[key], dict)
+            or any(
+                not isinstance(name, str) or not name
+                or not isinstance(value, str)
+                for name, value in cleaning_config[key].items()
+            )
+        ):
+            raise ValueError(f"Config cleaning.{key} must be a string mapping.")
+    if not isinstance(config["currency_symbol"], str):
+        raise ValueError("Config currency_symbol must be a string.")
+
+    return config
 
 
 def clean_name(value):
     return value.strip().casefold().replace(" ", "_") if value else ""
 
 
-def parse_date(value):
-    for date_format in DATE_FORMATS:
+def parse_date(value, date_formats):
+    for date_format in date_formats:
         try:
             return datetime.strptime(value.strip(), date_format)
         except ValueError:
@@ -31,33 +119,37 @@ def parse_date(value):
     return None
 
 
-def parse_number(value):
+def parse_number(value, currency_symbol):
     try:
-        return Decimal(re.sub(r"[£,\s]", "", value))
+        return Decimal(re.sub(rf"[{re.escape(currency_symbol)},\s]", "", value))
     except InvalidOperation:
         return None
 
 
-def normalize_text(value, field):
+def normalize_text(value, field, config):
     value = value.strip()
     if not value:
         return value
-    canonical = CANONICAL_VALUES.get(value.casefold())
+    canonical = config["cleaning"]["canonical_values"].get(value.casefold())
     if canonical:
         return canonical
-    if field in {"region", "salesperson", "product", "category"}:
+    if field in config["cleaning"]["title_case_fields"]:
         return value.title()
     return value
 
 
-def read_csv(path):
+def read_csv(path, config):
     content = path.read_bytes()
-    try:
-        text = content.decode("utf-8-sig")
-        encoding = "UTF-8"
-    except UnicodeDecodeError:
-        text = content.decode("cp1252")
-        encoding = "Windows-1252"
+    for encoding_config in config["input"]["encodings"]:
+        try:
+            text = content.decode(encoding_config["name"])
+            encoding = encoding_config["label"]
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        names = ", ".join(item["name"] for item in config["input"]["encodings"])
+        raise UnicodeError(f"Could not decode input using configured encodings: {names}")
 
     reader = csv.DictReader(io.StringIO(text, newline=""))
     if not reader.fieldnames:
@@ -75,7 +167,7 @@ def read_csv(path):
     return reader.fieldnames, records, encoding
 
 
-def clean_records(headers, records):
+def clean_records(headers, records, config):
     normalized_headers = {clean_name(header): header for header in headers}
     changes = Counter()
     cleaned = []
@@ -89,14 +181,16 @@ def clean_records(headers, records):
                 continue
 
             if field == "date":
-                date = parse_date(value)
+                date = parse_date(value, config["cleaning"]["date_formats"])
                 if date:
                     normalized = date.strftime("%Y-%m-%d")
                     if normalized != value:
                         changes["dates standardized"] += 1
                     row[header] = normalized
             elif field == "quantity":
-                normalized = QUANTITY_WORDS.get(value.strip().casefold())
+                normalized = config["cleaning"]["quantity_words"].get(
+                    value.strip().casefold()
+                )
                 if normalized:
                     row[header] = normalized
                     changes["quantity words converted"] += 1
@@ -105,7 +199,7 @@ def clean_records(headers, records):
                     if row[header] != value:
                         changes["whitespace trimmed"] += 1
             elif field == "unit_price":
-                price = parse_number(value)
+                price = parse_number(value, config["currency_symbol"])
                 if price is not None:
                     normalized = f"{price:.2f}"
                     if normalized != value.strip():
@@ -116,7 +210,7 @@ def clean_records(headers, records):
                     if row[header] != value:
                         changes["whitespace trimmed"] += 1
             else:
-                normalized = normalize_text(value, field)
+                normalized = normalize_text(value, field, config)
                 if normalized != value:
                     changes["text values normalized"] += 1
                 row[header] = normalized
@@ -136,11 +230,11 @@ def clean_records(headers, records):
     return normalized_headers, unique_records, changes
 
 
-def get_decimal(value):
-    return parse_number(value) if value else None
+def get_decimal(value, config):
+    return parse_number(value, config["currency_symbol"]) if value else None
 
 
-def summarize(headers, rows, normalized_headers, changes):
+def summarize(headers, rows, normalized_headers, changes, config):
     lines = ["Cleaning summary"]
     if changes:
         for change, count in changes.items():
@@ -160,7 +254,7 @@ def summarize(headers, rows, normalized_headers, changes):
 
     date_header = normalized_headers.get("date")
     valid_dates = [
-        parse_date(row[date_header])
+        parse_date(row[date_header], config["cleaning"]["date_formats"])
         for row in rows
         if date_header and row[date_header]
     ]
@@ -179,7 +273,7 @@ def summarize(headers, rows, normalized_headers, changes):
     for row in rows:
         try:
             quantity = int(row[quantity_header]) if quantity_header else None
-            price = get_decimal(row[price_header]) if price_header else None
+            price = get_decimal(row[price_header], config) if price_header else None
         except ValueError:
             continue
         if quantity is not None and price is not None:
@@ -192,7 +286,7 @@ def summarize(headers, rows, normalized_headers, changes):
         )
         lines.append(
             f"- Sales value from {valid_sales_rows} valid row(s): "
-            f"£{total_sales:,.2f}"
+            f"{config['currency_symbol']}{total_sales:,.2f}"
         )
 
     for group_field in ("region", "category"):
@@ -203,7 +297,7 @@ def summarize(headers, rows, normalized_headers, changes):
         for row in rows:
             try:
                 quantity = int(row[quantity_header])
-                price = get_decimal(row[price_header])
+                price = get_decimal(row[price_header], config)
             except ValueError:
                 continue
             if row[group_header] and price is not None:
@@ -211,7 +305,7 @@ def summarize(headers, rows, normalized_headers, changes):
         if totals:
             lines.append(f"- Sales value by {group_field}:")
             for name, amount in sorted(totals.items(), key=lambda item: -item[1]):
-                lines.append(f"  {name}: £{amount:,.2f}")
+                lines.append(f"  {name}: {config['currency_symbol']}{amount:,.2f}")
 
     missing = [
         (header, sum(not row[header].strip() for row in rows))
@@ -249,7 +343,8 @@ def summarize(headers, rows, normalized_headers, changes):
     invalid_dates = 0
     if date_header:
         invalid_dates = sum(
-            bool(row[date_header]) and parse_date(row[date_header]) is None
+            bool(row[date_header])
+            and parse_date(row[date_header], config["cleaning"]["date_formats"]) is None
             for row in rows
         )
     if invalid_dates:
@@ -258,7 +353,7 @@ def summarize(headers, rows, normalized_headers, changes):
     invalid_prices = 0
     if price_header:
         invalid_prices = sum(
-            bool(row[price_header]) and get_decimal(row[price_header]) is None
+            bool(row[price_header]) and get_decimal(row[price_header], config) is None
             for row in rows
         )
     if invalid_prices:
@@ -277,8 +372,13 @@ def main():
         "csv_file",
         nargs="?",
         type=Path,
-        default=Path(__file__).with_name("messy_sales2.csv"),
-        help="CSV to clean (default: messy_sales2.csv beside this script)",
+        help="CSV to clean (default: configured input file)",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG_FILE,
+        help=f"JSON config file (default: {DEFAULT_CONFIG_FILE.name})",
     )
     parser.add_argument(
         "-o",
@@ -294,31 +394,49 @@ def main():
     args = parser.parse_args()
 
     try:
+        config = load_config(args.config)
+        input_path = args.csv_file or (
+            args.config.resolve().parent / config["input"]["file"]
+        )
         if args.output and args.output_dir:
             raise ValueError("--output and --output-dir cannot be used together.")
 
         if args.output:
             output_dir = args.output.parent
             base_name = args.output.stem
-            output_suffix = args.output.suffix or args.csv_file.suffix
+            output_suffix = args.output.suffix or input_path.suffix
         else:
-            output_dir = args.output_dir or args.csv_file.parent
-            base_name = f"{args.csv_file.stem}_cleaned"
-            output_suffix = args.csv_file.suffix
+            configured_output_dir = config["output"]["directory"]
+            if configured_output_dir is None:
+                configured_output_dir = input_path.parent
+            else:
+                configured_output_dir = (
+                    args.config.resolve().parent / configured_output_dir
+                )
+            output_dir = args.output_dir or configured_output_dir
+            base_name = f"{input_path.stem}{config['output']['file_suffix']}"
+            output_suffix = input_path.suffix
 
-        run_id = f"{datetime.now():%Y%m%d_%H%M%S_%f}_{uuid4().hex}"
+        run_id = (
+            f"{datetime.now():{config['output']['timestamp_format']}}_"
+            f"{uuid4().hex}"
+        )
         output_stem = f"{base_name}_{run_id}"
         output_path = output_dir / f"{output_stem}{output_suffix}"
-        summary_path = output_dir / f"{output_stem}.txt"
+        summary_path = output_dir / (
+            f"{output_stem}{config['output']['summary_extension']}"
+        )
 
-        if args.csv_file.resolve() == output_path.resolve():
+        if input_path.resolve() == output_path.resolve():
             raise ValueError("Output path must not overwrite the input CSV.")
-        headers, original_records, encoding = read_csv(args.csv_file)
-        normalized_headers, rows, changes = clean_records(headers, original_records)
-        summary = summarize(headers, rows, normalized_headers, changes)
+        headers, original_records, encoding = read_csv(input_path, config)
+        normalized_headers, rows, changes = clean_records(
+            headers, original_records, config
+        )
+        summary = summarize(headers, rows, normalized_headers, changes, config)
         summary_text = "\n".join(
             [
-                f"Input file: {args.csv_file.name}",
+                f"Input file: {input_path.name}",
                 f"Cleaned file: {output_path.name}",
                 f"Source encoding: {encoding}",
                 f"Original rows: {len(original_records)}",
@@ -328,20 +446,24 @@ def main():
         )
 
         output_dir.mkdir(parents=True, exist_ok=True)
-        with output_path.open("w", encoding="utf-8", newline="") as csv_file:
+        with output_path.open(
+            "w", encoding=config["output"]["encoding"], newline=""
+        ) as csv_file:
             writer = csv.DictWriter(csv_file, fieldnames=headers)
             writer.writeheader()
             writer.writerows(rows)
-        summary_path.write_text(summary_text + "\n", encoding="utf-8")
+        summary_path.write_text(
+            summary_text + "\n", encoding=config["output"]["encoding"]
+        )
 
-        print(f"Input: {args.csv_file}")
+        print(f"Input: {input_path}")
         print(f"Encoding: {encoding}")
         print(f"Cleaned file: {output_path}")
         print(f"Summary trigger file: {summary_path}")
         print(f"Original rows: {len(original_records)}")
         print(f"\n{summary}")
-    except (OSError, UnicodeError, csv.Error, ValueError) as error:
-        print(f"Error processing {args.csv_file}: {error}", file=sys.stderr)
+    except (OSError, UnicodeError, csv.Error, ValueError, KeyError) as error:
+        print(f"Error processing input: {error}", file=sys.stderr)
         return 1
     return 0
 

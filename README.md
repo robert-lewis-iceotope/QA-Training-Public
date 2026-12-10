@@ -8,11 +8,15 @@ records into a dashboard.
 
 All project files are in [`Messy_Data`](Messy_Data/).
 
+See the [Messy_Data README](Messy_Data/README.md) for a file guide, cleaner
+configuration reference, and instructions for running the scripts.
+
 | File | Purpose |
 | --- | --- |
 | `messy_sales.csv`, `messy_sales2.csv` | Example input sales data with inconsistent formatting and data-quality issues. |
 | `messy_sales_cleaned.csv`, `messy_sales2_cleaned.csv` | Checked/cleaned CSV examples. |
-| `review_sales.py` | Command-line cleaner and reviewer. Standardizes supported dates, text and prices; converts written quantity values; removes exact duplicate rows; and reports data-quality issues. |
+| `review_sales.py` | Configurable command-line cleaner and reviewer. Standardizes supported dates, text and prices; converts written quantity values; removes exact duplicate rows; and reports data-quality issues. |
+| `review_sales_config.json` | Default input, output, encoding, and data-cleaning settings for the cleaner. |
 | `sales_dashboard.py` | Builds a self-contained HTML dashboard from a cleaned sales CSV. |
 | `sales_dashboard.html` | Example generated dashboard. Open it in a web browser; its record table can be filtered. |
 | `test_review_sales.py` | Automated tests for the CSV cleaning script. |

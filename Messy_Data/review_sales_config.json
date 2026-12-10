@@ -1,0 +1,46 @@
+{
+  "input": {
+    "file": "messy_sales2.csv",
+    "encodings": [
+      {
+        "name": "utf-8-sig",
+        "label": "UTF-8"
+      },
+      {
+        "name": "cp1252",
+        "label": "Windows-1252"
+      }
+    ]
+  },
+  "output": {
+    "directory": null,
+    "file_suffix": "_cleaned",
+    "summary_extension": ".txt",
+    "timestamp_format": "%Y%m%d_%H%M%S_%f",
+    "encoding": "utf-8"
+  },
+  "cleaning": {
+    "date_formats": [
+      "%Y-%m-%d",
+      "%d/%m/%Y",
+      "%d-%m-%Y"
+    ],
+    "quantity_words": {
+      "zero": "0",
+      "one": "1",
+      "two": "2",
+      "three": "3"
+    },
+    "canonical_values": {
+      "usb-c dock": "USB-C Dock",
+      "usb c dock": "USB-C Dock"
+    },
+    "title_case_fields": [
+      "region",
+      "salesperson",
+      "product",
+      "category"
+    ]
+  },
+  "currency_symbol": "£"
+}
