@@ -69,3 +69,24 @@ Run the cleaner's tests:
 ```shell
 python -m unittest test_review_sales.py
 ```
+
+## ShowScout TV show finder
+
+`TV_Maze/` contains a Dash web app for searching TVmaze shows, viewing
+profiles, episode guides and cast details.
+
+Install app dependencies:
+
+```shell
+python -m pip install dash requests responses
+```
+
+Run ShowScout:
+
+```shell
+python -m TV_Maze.run
+```
+
+Open `http://localhost:8051`. The app is separated from the port-8050 training
+dashboard and is powered by the public TVmaze API. TVmaze data is used under
+CC BY-SA 4.0 and ShowScout includes a TVmaze attribution link.
