@@ -1,11 +1,12 @@
 :root {
-  --ink: #1d1d1f;
-  --muted: #6f747d;
-  --line: #e7e6e2;
-  --paper: #ffffff;
-  --cream: #f7f7f4;
-  --red: #c94f43;
-  --green: #4e7d63;
+  --ink: #f5f5f0;
+  --muted: #a4a8a5;
+  --line: #343838;
+  --paper: #151818;
+  --cream: #0b0d0e;
+  --red: #efff04;
+  --green: #efff04;
+  --accent: #efff04;
 }
 
 * { box-sizing: border-box; }
@@ -220,4 +221,153 @@ body {
   .episode-heading { flex-direction: column; gap: 3px; }
   .cast-grid { grid-template-columns: repeat(2, 1fr); }
   .footer { padding: 0 14px; }
+}
+
+/* Forstellar-inspired dark palette with a sharp acid-yellow accent. */
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(239, 255, 4, .055), transparent 44%),
+    var(--cream);
+  color: var(--ink);
+}
+
+.topnav {
+  background: rgba(11, 13, 14, .94);
+  border-bottom-color: #292d2d;
+  backdrop-filter: blur(14px);
+}
+.brand-mark {
+  background: var(--accent);
+  color: #0b0d0e;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+}
+.brand-name { letter-spacing: -.5px; }
+.search-shell {
+  background: #151818;
+  border-color: #343838;
+  border-radius: 999px;
+}
+.search-shell:focus-within { border-color: var(--accent); }
+.search-input { color: var(--ink); }
+.search-input::placeholder { color: #777e7a; }
+.search-button {
+  background: var(--accent);
+  color: #101212;
+  border-radius: 999px;
+  transition: background .18s ease, transform .18s ease;
+}
+.search-button:hover { background: #f7ff62; transform: translateY(-1px); }
+.tv-badge { border-color: #454a49; color: var(--accent); }
+
+.empty-kicker { color: var(--accent); }
+.empty-title,
+.show-title,
+.section-title,
+.season-title,
+.next-title,
+.notice-title {
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+.empty-title { font-weight: 800; }
+.empty-copy { color: #a5aaa7; }
+.quick-chip {
+  background: #151818;
+  border-color: #373c3b;
+  color: var(--ink);
+  transition: border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.quick-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.results-panel,
+.result-card,
+.notice,
+.error-notice,
+.overview,
+.season,
+.cast-card {
+  background: #141717;
+  border-color: #303535;
+}
+.matches-heading,
+.result-meta,
+.notice-copy,
+.section-count,
+.season-count,
+.season-dates,
+.episode-number,
+.episode-date,
+.episode-summary,
+.character-name,
+.fact-label,
+.genres,
+.detail-label {
+  color: #9da39f;
+}
+.result-card { color: var(--ink); }
+.result-card:hover { border-color: var(--accent); box-shadow: 0 8px 26px rgba(0, 0, 0, .28); }
+.result-name,
+.episode-name,
+.cast-name,
+.detail-value,
+.fact-value { color: #f2f3ee; }
+.match-score { color: var(--accent); }
+.no-image,
+.poster-placeholder,
+.cast-photo-wrap,
+.cast-placeholder { background: #232727; color: #929894; }
+.notice,
+.error-notice { color: var(--ink); }
+.error-notice { color: #ff9e92; }
+
+.status-running { background: rgba(239, 255, 4, .12); color: var(--accent); }
+.status-ended { background: #292d2c; color: #c2c7c2; }
+.status-other { background: #292d2c; color: #c2c7c2; }
+.rating-outof { color: #8d9490; }
+.star,
+.episode-rating { color: var(--accent); }
+.facts { border-bottom-color: #343838; }
+.summary { color: #c3c8c4; }
+.text-link {
+  color: var(--accent);
+  border-bottom-color: rgba(239, 255, 4, .45);
+}
+.text-link:hover { border-bottom-color: var(--accent); }
+
+.next-episode {
+  background: var(--accent);
+  color: #101212;
+  border-radius: 8px;
+}
+.episode-label { color: #303600; }
+.next-number,
+.next-time { color: #252a00; }
+.next-title { color: #101212; font-weight: 800; }
+.season-summary { color: var(--ink); }
+.season-summary:hover { background: #1b1f1f; }
+.episode-list { border-top-color: #303535; }
+.episode-card { border-bottom-color: #282d2c; }
+.episode-empty { color: #a4aaa6; }
+.cast-card { transition: transform .18s ease, border-color .18s ease; }
+.cast-card:hover { transform: translateY(-3px); border-color: #606800; }
+
+.footer {
+  background: #0b0d0e;
+  border-top-color: #292d2d;
+  color: #858c88;
+}
+.footer a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
