@@ -1,0 +1,117 @@
+Date,Order_ID,Region,Salesperson,Product,Category,Quantity,Unit_Price
+2026-09-01,ORD1001,Glasgow,Aisha Khan,Laptop Stand,Accessories,3,32.50
+2026-09-01,ORD1002,Edinburgh,Ben Fraser,Wireless Mouse,Accessories,5,24.99
+2026-09-02,ORD1003,Aberdeen,Cara Reid,USB-C Dock,Hardware,2,89.00
+2026-09-02,ORD1004,Glasgow,Aisha Khan,Webcam,Hardware,4,54.50
+2026-09-03,ORD1005,Dundee,David Singh,Headset,Accessories,6,39.95
+2026-09-03,ORD1006,Edinburgh,Ben Fraser,USB-C Dock,Hardware,,89.00
+2026-09-04,ORD1007,Glasgow,Emma Scott,Wireless Mouse,Accessories,8,Â£24.99
+2026-09-04,ORD1008,Aberdeen,Cara Reid,Webcam,Hardware,3,54.50
+2026-09-05,ORD1009,Dundee,David Singh,Laptop Stand,Accessories,4,32.50
+2026-09-05,ORD1010,Edinburgh,Emma Scott,Headset,,5,39.95
+2026-09-06,ORD1011,Glasgow,Aisha Khan,USB-C Dock,Hardware,2,89.00
+2026-09-06,ORD1012,Aberdeen,Cara Reid,Wireless Mouse,Accessories,7,24.99
+2026-09-07,ORD1013,Dundee,David Singh,Webcam,Hardware,2,54.50
+2026-09-07,ORD1014,Edinburgh,Ben Fraser,Laptop Stand,Accessories,5,32.50
+2026-09-08,ORD1015,Glasgow,Emma Scott,Headset,Accessories,3,39.95
+2026-09-08,ORD1016,Aberdeen,Cara Reid,USB-C Dock,Hardware,2,89.00
+2026-09-09,ORD1017,Dundee,David Singh,Wireless Mouse,Accessories,9,24.99
+2026-09-10,ORD1019,Glasgow,,Laptop Stand,Accessories,6,32.50
+2026-09-10,ORD1020,Aberdeen,Emma Scott,Headset,Accessories,4,39.95
+,ORD1021,Edinburgh,Ben Fraser,Webcam,Hardware,2,54.50
+2026-09-11,,Glasgow,Aisha Khan,USB-C Dock,Hardware,1,89.00
+2026-09-01,ORD1023,Glasgow,Aisha Khan,Headset,Accessories,4,Â£39.95
+2026-09-01,ORD1024,Glasgow,Emma Scott,Wireless Mouse,Accessories,8,24.99
+2026-09-01,ORD1025,Dundee,Emma Scott,Webcam,Hardware,5,54.50
+2026-09-01,ORD1026,Dundee,David Singh,Webcam,Hardware,4,54.50
+2026-09-01,ORD1027,Glasgow,Aisha Khan,Webcam,Hardware,1,54.50
+2026-09-01,ORD1028,Aberdeen,Cara Reid,Laptop Stand,Accessories,4,32.50
+2026-09-01,ORD1029,Dundee,David Singh,Headset,Accessories,2,39.95
+2026-09-01,ORD1030,Aberdeen,Cara Reid,Headset,Accessories,ten,39.95
+2026-09-01,ORD1031,Aberdeen,Cara Reid,USB-C Dock,Hardware,10,89.00
+2026-09-02,ORD1032,Glasgow,Emma Scott,Headset,Accessories,1,39.95
+2026-09-02,ORD1033,Aberdeen,Emma Scott,Headset,Accessories,4,39.95
+2026-09-02,ORD1034,Aberdeen,Emma Scott,Laptop Stand,Accessories,7,32.50
+2026-09-02,ORD1035,Aberdeen,Cara Reid,Headset,Accessories,4,39.95
+2026-09-02,ord1036,Glasgow,Aisha Khan,USB-C Dock,Hardware,8,89.00
+2026-09-02,ORD1037,Dundee,Emma Scott,Laptop Stand,Accessories,4,32.50
+,ORD1038,Dundee,Emma Scott,USB-C Dock,Hardware,9,89.00
+2026-09-02,ORD1039,Aberdeen,Cara Reid,USB-C Dock,Hardware,5,89.00
+2026-09-02,ORD1040,Dundee,David Singh,Webcam,Hardware,4,54.50
+2026-09-02,ORD1041,Glasgow,Aisha Khan,Webcam,Hardware,2,54.50
+2026-09-03,ORD1042,Edinburgh,Ben Fraser,Laptop Stand,Accessories,10,32.50
+2026-09-03,ORD1043,Glasgow,Emma Scott,Webcam,Hardware,4,54.50
+2026-09-03,ORD1044,Edinburgh,Ben Fraser,USB-C Dock,Hardware,8,89.00
+2026-09-03,ORD1045,Glasgow,Aisha Khan,USB-C Dock,Hardware,6,89.00
+2026-09-03,ORD1046,Aberdeen,Emma Scott,Webcam,Hardware,3,54.50
+2026-09-03,ORD1047,Aberdeen,Cara Reid,Webcam,Hardware,,54.50
+2026-09-03,ORD1048,Dundee,Emma Scott,USB-C Dock,Hardware,4,89.00
+2026-03-09,ORD1049,Aberdeen,Cara Reid,Headset,Accessories,1,39.95
+2026-09-04,ORD1050,Edinburgh,Ben Fraser,Webcam,Hardware,9,54.50
+2026-09-04,ORD1051,Dundee,Emma Scott,Headset,,9,39.95
+2026-09-04,ORD1052,Aberdeen,Cara Reid,USB-C Dock,Hardware,4,89.00
+2026-09-04,ORD1053,Dundee,David Singh,USB-C Dock,Hardware,5,89.00
+2026-09-04,ORD1054,Glasgow,Aisha Khan,Headset,Accessories,3,39.95
+2026-09-04,ORD1055,Glasgow,Aisha Khan,USB-C Dock,Hardware,6,89.00
+2026-09-04,ORD1056,Aberdeen,"Scott, Emma",USB-C Dock,Hardware,9,89.00
+2026-09-04,ORD1057,Edinburgh,Ben Fraser,USB-C Dock,Hardware,7,89.00
+2026-09-04,ORD1058,Dundee,David Singh,Laptop Stand,Accessories,5,32.50 GBP
+2026-09-05,ORD1059,Dundee,David Singh,Headset,Accessories,1,39.95
+2026-09-05,ORD-1060,Dundee,David Singh,Wireless Mouse,Accessories,4,24.99
+2026-09-05,ORD1061,Glasgow,Aisha Khan,Laptop Stand,Accessories,1,32.50
+05-Sep-26,ORD1062,Glasgow,Emma Scott,Webcam,Hardware,7 units,54.50
+2026-09-05,ORD1063,Edinburgh,Ben Fraser,Laptop Stand,Accessories,5,32.50
+2026-09-05,ORD1064,Aberdeen,Emma Scott,Head Set,Accessories,2,39.95
+2026-09-05,ORD1065,Aberdeen,Cara Reid,Webcam,Hardware,5,54.50
+2026-09-06,ORD1066,Dundee,David Singh,Wireless Mouse,Hardware,5,24.99
+2026-09-06,ORD1067,Dundee,David Singh,Webcam,Hardware,2,54.50
+2026-09-06,ORD1068,Aberdeen,Emma Scott,Laptop Stand,Accessories,4,32.50
+2026-09-06,ORD1069,Edinburgh,Ben Fraser,Wireless Mouse,Accessories,7,2499.00
+2026-09-06,ORD1070,,,Webcam,Hardware,4,54.50
+2026-09-06,ORD1071,Edinburgh,Ben Fraser,Webcam,Hardware,7,54.50
+"Sept 7, 2026",ORD1072,Dundee,David Singh,Laptop Stand,Accessories,9,32.50
+2026-09-07,ORD1073,Dundee,David Singh,Laptop Stand,Accessories,1,32.50
+2026-09-07,ORD1074,Aberdeen,Cara Reid,Headset,Accessories,9,39.95
+2026-09-07,ORD1075,Glasgow,Aisha Khan,Laptop Stand,Accessories,-4,32.50
+2026-09-07,ORD1076,Aberdeen,Cara Reid,Headset,Accessories,4,39.95
+2026-09-07,ORD1077,Glasgow,Aisha Khan,USB-C Dock,Hardware,9,Â£89.00
+2026-09-07,ORD1078,Edinburgh,Emma Scott,Wireless Mouse,Accessories,5,24.99
+2026-09-07,ORD1079,Edinburgh,Ben Fraser,USB-C Dock,Hardware,5,89.00
+2026-09-07,ORD1080,Dundee,David Singh,Webcam,Hardware,2,54.50
+2026-09-08,ORD1081,Glasgow,Aisha Khan,Webcam,Hardware,3,54.50
+2026-09-08,ORD1082,Edinburgh,Ben Fraser,Wireless Mouse,Accessories,1,24.99
+2026-09-08,ORD1083,Glasgow,Emma Scott,USB-C Dock,Hardware,8,89.00
+2026-09-08,ORD1084,Edinburgh,Ben Fraser,USB-C Dock,Hardwear,6,89.00
+2026-09-08,ORD1085,Glasgow,Aisha Khan,Wireless Mouse,Accessories,5,24.99
+2026-09-08,ORD1086,Edinbrugh,Ben Fraser,Webcam,Hardware,8,54.50
+2026-09-08,ORD1087,Edinburgh,Ben Fraser,Wireless Mouse,Accessories,5,24.99
+8th September 2026,ORD1088,Edinburgh,Ben  Fraser,USB-C Dock,Hardware,3,89.00
+2026-09-08,ORD1089,Dundee,Emma Scott,Laptop Stand,Accessories,3,32.50
+2026-09-08,ORD1090,Edinburgh,Ben Fraser,Headset,Accessories,22,39.95
+2026-09-09,ORD1091,Dundee,David Singh,USB-C Dock,Hardware,10,89.00
+2026-09-09,ORD1092,Dundee,David Singh,Headset,Accessories,4,
+2026-09-09,ORD1093,Aberdeen,Cara Reid,Webcam,Hardware,4,54.50
+2026-09-09,1094,Glasgow,Aisha Khan,Webcam,Hardware,7,54.50
+2026-09-09,ORD1095,Aberdeen,Cara Reid,Laptop Stand,Accessories,7,32.50
+,ORD1096,Edinburgh,Ben Fraser,Laptop Stand,Accessories,9,32.50
+2026-09-09,ORD1097,Dundee,David Singh,Headset,Accessories,4,39.95
+2026-09-09,ORD1098,Edinburgh,Ben Fraser,Laptop Stand,Accessories,3,32.50
+2026-09-09,ORD1099,Edinburgh,Ben Fraser,Headset,Accessories,5,39.95
+2026-09-10,ORD1100,Edinburgh,Emma Scott,Laptop Stand,Accessories,5,32.50
+2026-09-10,ORD1101,Aberdeen,Cara Reid,Webcam,Hardware,Six,54.50
+2026-09-10,ORD1102,Edinburgh,Ben Fraser,Webcam,Hardware,3,54.50
+2026-09-10,ORD1103,Aberdeen,Cara Reid,Webcam,Hardware,2,54.50
+2026-09-10,ORD1104,Aberdeen,Cara Reid,Laptop Stand,Accessories,9,32.50
+10.09.2026,ORD1105,Edinburgh,Ben Fraser,Laptop Stand,Accessories,6,32.50
+2026-09-10,ORD1106,Aberdeen,Cara Reid,Wireless Mouse,Accessories,5,24.99
+2026-09-10,ORD1107,Glasgow,Aisha Khan,Webcam,Hardware,3,45.50
+2026-09-10,ORD1108,Glasgow,Emma Scott,Headset,Accessories,9,39.95
+2026-09-11,ORD1109,Unknown,Tbc,Headset,Accessories,3,39.95
+2026-09-11,ORD1110,Glasgow,Aisha Khan,USB-C Dock,Hardware,8,89.00
+2026-09-11,,Aberdeen,Cara Reid,USB-C Dock,Hardware,10,89.00
+2026-09-11,ORD1112,Glasgow,Aisha Khan,Laptop Stand,Accessories,2,32.50
+20260911,ORD1113,Aberdeen,Cara Reid,Laptop Stand,Accessories,0,32.50
+2026-09-11,ORD1114,Aberdeen,Emma Scott,Headset,Accessories,7,39.95
+2026-09-11,ORD1115,Glasgow,Emma Scott,USB-C Dock,Hardware,3,89.00
+2026-09-11,ORD1116,Edinburgh,Ben Fraser,Web Cam,Hardware,4,N/A
+2026-09-11,ORD1117,Glasgow,Aisha Khan,Headset,Accessories,8,39.95

@@ -1,0 +1,48 @@
+Input file: messy_sales2.csv
+Cleaned file: messy_sales2_cleaned_20261209_153607_214724_96d2396b76d146e995a5287a705e6932.csv
+Source encoding: Windows-1252
+Original rows: 122
+
+Cleaning summary
+- Dates standardized: 114
+- Text values normalized: 23
+- Prices standardized: 79
+- Quantity words converted: 1
+- Exact duplicate rows removed: 6
+- Rows retained: 116
+
+Data summary
+- Date: 113 populated, 3 blank, 17 distinct
+- Order_ID: 114 populated, 2 blank, 114 distinct
+- Region: 115 populated, 1 blank, 6 distinct
+- Salesperson: 114 populated, 2 blank, 8 distinct
+- Product: 116 populated, 0 blank, 7 distinct
+- Category: 114 populated, 2 blank, 3 distinct
+- Quantity: 114 populated, 2 blank, 16 distinct
+- Unit_Price: 115 populated, 1 blank, 12 distinct
+- Date range: 2026-03-09 to 2026-09-11
+- Total units sold (valid quantity and price rows): 519
+- Sales value from 105 valid row(s): £44,539.61
+- Sales value by region:
+  Edinburgh: £24,294.24
+  Aberdeen: £7,370.13
+  Glasgow: £6,562.67
+  Dundee: £5,538.72
+  Edinbrugh: £436.00
+  Unknown: £119.85
+- Sales value by category:
+  Accessories: £26,264.86
+  Hardware: £17,181.45
+  Hardwear: £534.00
+
+Remaining data-quality items
+- Date: 3 blank value(s) preserved
+- Order_ID: 2 blank value(s) preserved
+- Region: 1 blank value(s) preserved
+- Salesperson: 2 blank value(s) preserved
+- Category: 2 blank value(s) preserved
+- Quantity: 2 blank value(s) preserved
+- Unit_Price: 1 blank value(s) preserved
+- Unrecognized quantity values preserved: 3
+- Unrecognized date values preserved: 5
+- Unrecognized price values preserved: 5
