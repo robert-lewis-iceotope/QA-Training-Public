@@ -29,3 +29,23 @@ def test_get_profile_returns_none_for_missing_show():
     )
 
     assert TVMazeClient().get_profile(999999) is None
+
+
+@responses.activate
+def test_get_person_cast_credits_requests_embedded_shows():
+    responses.add(
+        responses.GET,
+        f"{API_ROOT}/people/144/castcredits?embed=show",
+        json=[
+            {
+                "_embedded": {
+                    "show": {"id": 169, "name": "Breaking Bad"},
+                }
+            }
+        ],
+        status=200,
+    )
+
+    credits = TVMazeClient().get_person_cast_credits(144)
+
+    assert credits[0]["_embedded"]["show"]["name"] == "Breaking Bad"

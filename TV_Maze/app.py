@@ -121,7 +121,7 @@ def episode_card(episode: dict[str, Any]) -> html.Div:
     )
 
 
-def cast_card(item: dict[str, Any]) -> html.Div:
+def cast_card(item: dict[str, Any]) -> html.Button | html.Div:
     person = item.get("person") or {}
     character = item.get("character") or {}
     image = person.get("image") or {}
@@ -135,19 +135,72 @@ def cast_card(item: dict[str, Any]) -> html.Div:
         if url
         else html.Div("No photo", className="cast-photo cast-placeholder")
     )
-    return html.Div(
+    children = [
+        html.Div(photo, className="cast-photo-wrap"),
+        html.Div(person.get("name", "Unknown"), className="cast-name"),
+        html.Div(character.get("name", "Unknown"), className="character-name"),
+        html.Span("View other shows ↗", className="cast-card-hint"),
+    ]
+    person_id = person.get("id")
+    if person_id is None:
+        return html.Div(children, className="cast-card")
+    return html.Button(
+        children,
+        id={"type": "cast-member", "id": person_id},
+        n_clicks=0,
+        type="button",
+        className="cast-card cast-card-button",
+        title=f"See other shows featuring {person.get('name', 'this cast member')}",
+    )
+
+
+def cast_credit_card(credit: dict[str, Any]) -> html.Button | None:
+    show = (credit.get("_embedded") or {}).get("show") or {}
+    show_id = show.get("id")
+    if show_id is None:
+        return None
+
+    image = show.get("image") or {}
+    network = show.get("network") or show.get("webChannel") or {}
+    year = (show.get("premiered") or "TBA")[:4]
+    return html.Button(
         [
-            html.Div(photo, className="cast-photo-wrap"),
-            html.Div(person.get("name", "Unknown"), className="cast-name"),
-            html.Div(character.get("name", "Unknown"), className="character-name"),
+            html.Div(
+                html.Img(
+                    src=image.get("medium"),
+                    alt=f"{show.get('name', 'TV show')} poster",
+                    className="credit-poster",
+                )
+                if image.get("medium")
+                else html.Div("No poster", className="credit-poster no-image"),
+                className="credit-poster-wrap",
+            ),
+            html.Div(
+                [
+                    html.Span(
+                        show.get("name", "Unknown show"),
+                        className="credit-show-name",
+                    ),
+                    html.Span(
+                        f"{year} · {network.get('name') or 'Unknown network'}",
+                        className="credit-show-meta",
+                    ),
+                ],
+                className="credit-show-copy",
+            ),
+            html.Span("Open profile ↗", className="credit-open-hint"),
         ],
-        className="cast-card",
+        id={"type": "show-credit-result", "id": show_id},
+        n_clicks=0,
+        type="button",
+        className="credit-card",
     )
 
 
 app.layout = html.Div(
     [
         dcc.Store(id="profile-data"),
+        dcc.Store(id="cast-explorer-data"),
         html.Nav(
             [
                 html.Div(
@@ -212,6 +265,7 @@ app.layout = html.Div(
 @app.callback(
     Output("profile-data", "data", allow_duplicate=True),
     Output("search-results", "children"),
+    Output("cast-explorer-data", "data"),
     Input("search-button", "n_clicks"),
     Input("search-input", "n_submit"),
     State("search-input", "value"),
@@ -219,14 +273,14 @@ app.layout = html.Div(
 )
 def search_shows(
     _button_clicks: int, _submit_count: int, query: str | None
-) -> tuple[dict[str, Any] | None, Any]:
+) -> tuple[dict[str, Any] | None, Any, None]:
     if not query or not query.strip():
-        return None, html.Div("Enter a show name to begin.", className="notice")
+        return None, html.Div("Enter a show name to begin.", className="notice"), None
 
     try:
         results = client.search_shows(query.strip())
     except TVMazeError as exc:
-        return None, html.Div(str(exc), className="error-notice")
+        return None, html.Div(str(exc), className="error-notice"), None
 
     if not results:
         return None, html.Div(
@@ -238,16 +292,16 @@ def search_shows(
                 ),
             ],
             className="notice",
-        )
+        ), None
 
     if len(results) == 1:
         show_id = (results[0].get("show") or {}).get("id")
         if show_id is not None:
             try:
                 profile = client.get_profile(show_id)
-                return profile, None
+                return profile, None, None
             except TVMazeError as exc:
-                return None, html.Div(str(exc), className="error-notice")
+                return None, html.Div(str(exc), className="error-notice"), None
 
     cards = [search_result_card(result) for result in results]
     return None, html.Div(
@@ -256,23 +310,106 @@ def search_shows(
             html.Div(cards, className="results-grid"),
         ],
         className="results-panel",
-    )
+    ), None
 
 
 @app.callback(
     Output("profile-data", "data", allow_duplicate=True),
-    Input({"type": "show-result", "id": ALL}, "n_clicks"),
+    Output("cast-explorer-data", "data", allow_duplicate=True),
+    Input(
+        {"type": "show-result", "id": ALL},
+        "n_clicks",
+    ),
+    Input(
+        {"type": "show-credit-result", "id": ALL},
+        "n_clicks",
+    ),
     prevent_initial_call=True,
 )
-def open_selected_show(_clicks: list[int]) -> dict[str, Any] | None:
+def open_selected_show(
+    _search_clicks: list[int], _credit_clicks: list[int]
+) -> tuple[dict[str, Any] | None, None]:
+    if not callback_context.triggered:
+        return None, None
+    trigger = callback_context.triggered[0]["prop_id"].split(".")[0]
+    try:
+        show_id = json.loads(trigger).get("id")
+        return client.get_profile(show_id), None
+    except TVMazeError as exc:
+        return {"_error": str(exc)}, None
+    except (json.JSONDecodeError, AttributeError):
+        return None, None
+
+
+@app.callback(
+    Output("cast-explorer-data", "data", allow_duplicate=True),
+    Input({"type": "cast-member", "id": ALL}, "n_clicks"),
+    prevent_initial_call=True,
+)
+def explore_cast_member(_clicks: list[int]) -> dict[str, Any] | None:
     if not callback_context.triggered:
         return None
     trigger = callback_context.triggered[0]["prop_id"].split(".")[0]
     try:
-        show_id = json.loads(trigger).get("id")
-        return client.get_profile(show_id)
-    except (json.JSONDecodeError, TVMazeError, AttributeError):
+        person_id = int(json.loads(trigger).get("id"))
+        credits = client.get_person_cast_credits(person_id)
+        unique_shows = []
+        seen_ids = set()
+        for credit in credits:
+            show = (credit.get("_embedded") or {}).get("show") or {}
+            show_id = show.get("id")
+            if show_id is not None and show_id not in seen_ids:
+                seen_ids.add(show_id)
+                unique_shows.append(credit)
+        return {
+            "person_id": person_id,
+            "credits": unique_shows,
+        }
+    except (ValueError, json.JSONDecodeError, TVMazeError) as exc:
+        return {"error": str(exc)}
+
+
+@app.callback(
+    Output("cast-explorer", "children"),
+    Input("cast-explorer-data", "data"),
+)
+def render_cast_explorer(data: dict[str, Any] | None) -> Any:
+    if not data:
         return None
+    if data.get("error"):
+        return html.Div(
+            data["error"],
+            className="cast-explorer-message error-notice",
+        )
+
+    credits = data.get("credits") or []
+    if not credits:
+        return html.Div(
+            "No other TV show credits were found.",
+            className="cast-explorer-message",
+        )
+
+    cards = [
+        card
+        for credit in credits
+        if (card := cast_credit_card(credit)) is not None
+    ]
+    return html.Div(
+        [
+            html.Div(
+                [
+                    html.H3("Other shows", className="cast-explorer-title"),
+                    html.Span(
+                        f"{len(cards)} credits",
+                        className="section-count",
+                    ),
+                ],
+                className="cast-explorer-heading",
+            ),
+            html.Div(cards, className="credit-grid"),
+        ],
+        className="cast-explorer",
+    )
 
 
 @app.callback(
@@ -280,6 +417,8 @@ def open_selected_show(_clicks: list[int]) -> dict[str, Any] | None:
     Input("profile-data", "data"),
 )
 def render_profile(profile: dict[str, Any] | None) -> Any:
+    if profile and profile.get("_error"):
+        return html.Div(profile["_error"], className="error-notice")
     if not profile:
         return html.Div(
             [
@@ -621,6 +760,7 @@ def render_profile(profile: dict[str, Any] | None) -> Any:
                         [cast_card(item) for item in cast[:12]],
                         className="cast-grid",
                     ),
+                    html.Div(id="cast-explorer"),
                 ],
                 className="cast-section",
             ),

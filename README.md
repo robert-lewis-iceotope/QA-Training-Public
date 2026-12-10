@@ -73,7 +73,8 @@ python -m unittest test_review_sales.py
 ## ShowScout TV show finder
 
 `TV_Maze/` contains a Dash web app for searching TVmaze shows, viewing
-profiles, episode guides and cast details.
+profiles, episode guides and cast details. Select a cast member to explore
+their other TV credits, then open any credited show's profile.
 
 Install app dependencies:
 

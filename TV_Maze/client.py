@@ -91,3 +91,13 @@ class TVMazeClient:
         """Return the show's seasons."""
         data = self._get(f"shows/{show_id}/seasons")
         return data if isinstance(data, list) else []
+
+    def get_person_cast_credits(
+        self, person_id: int
+    ) -> list[dict[str, Any]]:
+        """Return a person's acting credits with show details embedded."""
+        data = self._get(
+            f"people/{person_id}/castcredits",
+            {"embed": "show"},
+        )
+        return data if isinstance(data, list) else []
