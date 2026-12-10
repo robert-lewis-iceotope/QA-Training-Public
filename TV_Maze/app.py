@@ -5,7 +5,17 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from dash import ALL, Dash, Input, Output, State, callback_context, dcc, html
+from dash import (
+    ALL,
+    Dash,
+    Input,
+    Output,
+    State,
+    callback_context,
+    dcc,
+    html,
+    no_update,
+)
 
 from .client import TVMazeClient, TVMazeError
 from .utils import clean_html, format_date, format_local_airtime
@@ -15,6 +25,11 @@ client = TVMazeClient()
 
 app = Dash(__name__, assets_folder="assets", suppress_callback_exceptions=True)
 app.title = "ShowScout"
+
+
+def _has_clicks(clicks: list[int] | None) -> bool:
+    """Return whether any button in a pattern-matched input was clicked."""
+    return any(isinstance(count, int) and count > 0 for count in clicks or [])
 
 
 def poster(show: dict[str, Any]) -> html.Div:
@@ -328,17 +343,29 @@ def search_shows(
 )
 def open_selected_show(
     _search_clicks: list[int], _credit_clicks: list[int]
-) -> tuple[dict[str, Any] | None, None]:
+) -> tuple[dict[str, Any] | Any, Any]:
     if not callback_context.triggered:
-        return None, None
-    trigger = callback_context.triggered[0]["prop_id"].split(".")[0]
+        return no_update, no_update
+    event = callback_context.triggered[0]
+    # ALL-pattern callbacks can fire when matching buttons are first rendered.
+    trigger = event["prop_id"].split(".")[0]
     try:
-        show_id = json.loads(trigger).get("id")
+        trigger_data = json.loads(trigger)
+        trigger_type = trigger_data.get("type")
+        if trigger_type == "show-result":
+            clicked = _has_clicks(_search_clicks)
+        elif trigger_type == "show-credit-result":
+            clicked = _has_clicks(_credit_clicks)
+        else:
+            return no_update, no_update
+        if not clicked:
+            return no_update, no_update
+        show_id = trigger_data.get("id")
         return client.get_profile(show_id), None
     except TVMazeError as exc:
         return {"_error": str(exc)}, None
     except (json.JSONDecodeError, AttributeError):
-        return None, None
+        return no_update, no_update
 
 
 @app.callback(
@@ -348,10 +375,17 @@ def open_selected_show(
 )
 def explore_cast_member(_clicks: list[int]) -> dict[str, Any] | None:
     if not callback_context.triggered:
-        return None
-    trigger = callback_context.triggered[0]["prop_id"].split(".")[0]
+        return no_update
+    event = callback_context.triggered[0]
+    # Dash may invoke ALL callbacks when cast cards are inserted with n_clicks=0.
+    if not _has_clicks(_clicks):
+        return no_update
+    trigger = event["prop_id"].split(".")[0]
     try:
-        person_id = int(json.loads(trigger).get("id"))
+        trigger_data = json.loads(trigger)
+        if trigger_data.get("type") != "cast-member":
+            return no_update
+        person_id = int(trigger_data.get("id"))
         credits = client.get_person_cast_credits(person_id)
         unique_shows = []
         seen_ids = set()
