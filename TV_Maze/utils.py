@@ -11,9 +11,19 @@ class _TextExtractor(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.parts: list[str] = []
+        self._ignored_tags: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in {"script", "style"}:
+            self._ignored_tags.append(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._ignored_tags and self._ignored_tags[-1] == tag:
+            self._ignored_tags.pop()
 
     def handle_data(self, data: str) -> None:
-        self.parts.append(data)
+        if not self._ignored_tags:
+            self.parts.append(data)
 
 
 def clean_html(value: str | None) -> str:

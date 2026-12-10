@@ -79,7 +79,7 @@ their other TV credits, then open any credited show's profile.
 Install app dependencies:
 
 ```shell
-python -m pip install dash requests responses
+python -m pip install -r requirements.txt
 ```
 
 Run ShowScout:
@@ -91,3 +91,9 @@ python -m TV_Maze.run
 Open `http://localhost:8051`. The app is separated from the port-8050 training
 dashboard and is powered by the public TVmaze API. TVmaze data is used under
 CC BY-SA 4.0 and ShowScout includes a TVmaze attribution link.
+
+Run the app's unit tests from the repository root:
+
+```shell
+python -m unittest discover -s TV_Maze -t .
+```

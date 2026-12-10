@@ -1,1 +1,1 @@
-"""ShowScout TV show finder."""
+"""ShowScout TV show finder application package."""

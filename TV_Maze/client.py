@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import time
+from collections import deque
+from threading import Lock
 from typing import Any
 
 import requests
 
 
 API_ROOT = "https://api.tvmaze.com"
+REQUEST_TIMEOUT = 5
+MAX_ATTEMPTS = 3
+RATE_LIMIT = 20
+RATE_WINDOW_SECONDS = 10.0
 
 
 class TVMazeError(RuntimeError):
@@ -19,26 +25,41 @@ class TVMazeClient:
     """Resilient TVmaze client with connection reuse and basic throttling."""
 
     def __init__(self, session: requests.Session | None = None) -> None:
-        self.session = session or requests.Session()
+        self.session = session if session is not None else requests.Session()
         self.session.headers.update(
             {"User-Agent": "ShowScout/1.0 (github.com/robert-lewis-iceotope)"}
         )
-        self.last_request = 0.0
+        self._request_times: deque[float] = deque()
+        self._rate_limit_lock = Lock()
+
+    def _wait_for_rate_limit(self) -> None:
+        """Keep all calls, including retries, within TVmaze's request limit."""
+        while True:
+            with self._rate_limit_lock:
+                now = time.monotonic()
+                while (
+                    self._request_times
+                    and now - self._request_times[0] >= RATE_WINDOW_SECONDS
+                ):
+                    self._request_times.popleft()
+
+                if len(self._request_times) < RATE_LIMIT:
+                    self._request_times.append(now)
+                    return
+
+                delay = RATE_WINDOW_SECONDS - (now - self._request_times[0])
+            time.sleep(max(delay, 0))
 
     def _get(
         self, path: str, params: dict[str, str] | None = None
     ) -> Any:
-        elapsed = time.monotonic() - self.last_request
-        if elapsed < 0.12:
-            time.sleep(0.12 - elapsed)
-
-        for attempt in range(3):
-            self.last_request = time.monotonic()
+        for attempt in range(MAX_ATTEMPTS):
+            self._wait_for_rate_limit()
             try:
                 response = self.session.get(
                     f"{API_ROOT}/{path}",
                     params=params,
-                    timeout=5,
+                    timeout=REQUEST_TIMEOUT,
                 )
             except requests.Timeout as exc:
                 raise TVMazeError(
@@ -48,14 +69,18 @@ class TVMazeClient:
                 raise TVMazeError(
                     "Network unavailable. Check your connection and try again."
                 ) from exc
+            except requests.RequestException as exc:
+                raise TVMazeError(
+                    "TVmaze could not complete that request."
+                ) from exc
 
             if response.status_code == 429:
-                if attempt < 2:
+                if attempt < MAX_ATTEMPTS - 1:
                     time.sleep(attempt + 1)
                     continue
                 raise TVMazeError("TVmaze is busy. Please try again shortly.")
             if response.status_code >= 500:
-                if attempt < 2:
+                if attempt < MAX_ATTEMPTS - 1:
                     time.sleep(attempt + 1)
                     continue
                 raise TVMazeError("TVmaze is temporarily unavailable.")

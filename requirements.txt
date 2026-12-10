@@ -1,5 +1,2 @@
 dash>=2.18
 requests>=2.32
-responses>=0.25
-pytest>=8.3
-
