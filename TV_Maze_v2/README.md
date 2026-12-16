@@ -52,6 +52,8 @@ Also:
 
 ## Architecture
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a diagram of how the parts connect.
+
 ```
 TV_Maze_v2/
 ├── app.py          Creates the Dash app and runs it
