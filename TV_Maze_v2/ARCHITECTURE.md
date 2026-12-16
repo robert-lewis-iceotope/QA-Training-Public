@@ -36,9 +36,10 @@ flowchart TB
             tonight["<b>tonight.py</b><br/>TV guide by country and day"]
             watchlist["<b>watchlist.py</b><br/>Saved shows and next episodes"]
             compare["<b>compare.py</b><br/>Two shows head to head"]
+            charts["<b>rankings.py</b><br/>The charts page: ranked shows by mood, genre<br/>and region; Surprise me"]
         end
         components["<b>components.py</b><br/>Reusable building blocks:<br/>cards, badges, buttons"]
-        charts["<b>charts.py</b><br/>Ratings graphs and heatmaps"]
+        chartspy["<b>charts.py</b><br/>Ratings graphs and heatmaps"]
     end
 
     %% ===== Layer 4: Logic and data =====
@@ -48,6 +49,7 @@ flowchart TB
         client["<b>client.py</b><br/>Talks to TVmaze;<br/>rate limit and retries"]
         watch["<b>watch.py</b><br/>Talks to TMDB for UK streaming<br/>services; fails safely"]
         cache["<b>cache.py</b><br/>Short-term memory so repeat<br/>requests are instant"]
+        catalogue["<b>catalogue.py</b><br/>Builds the charts from TVmaze's<br/>full index; saved in .cache/"]
         config["<b>config.py + .env</b><br/>Settings and secret API token<br/>(kept off GitHub)"]
     end
 
@@ -61,7 +63,7 @@ flowchart TB
     %% ===== Quality checks =====
     subgraph QA["✅ Quality checks"]
         direction TB
-        tests["<b>tests/</b><br/>88 automated tests;<br/>no internet needed"]
+        tests["<b>tests/</b><br/>110 automated tests;<br/>no internet needed"]
         testpy["<b>test.py</b><br/>QA checklist run"]
         sharepoint[("<b>SharePoint results folder</b><br/>Dated test report")]
         flow{{"<b>Power Automate flow</b><br/>Picks up the report"}}
@@ -77,7 +79,9 @@ flowchart TB
     app --> callbacks
     callbacks -->|"builds the page"| VIEWS
     VIEWS -->|"uses building blocks"| components
-    VIEWS --> charts
+    VIEWS --> chartspy
+    charts -->|"ranks shows from"| catalogue
+    catalogue -->|"reads the show index"| client
     VIEWS -->|"formats and calculates"| services
     callbacks --> services
     VIEWS -->|"asks for show data"| client
@@ -103,8 +107,8 @@ flowchart TB
 
     class browser,appjs,css user
     class app,layout,callbacks shell
-    class home,search,show,watchcard,person,tonight,watchlist,compare,components,charts page
-    class services,client,watch,cache,config logic
+    class home,search,show,watchcard,person,tonight,watchlist,compare,charts,components,chartspy page
+    class services,client,watch,cache,catalogue,config logic
     class tvmaze,tmdb ext
     class tests,testpy,sharepoint,flow qa
 ```

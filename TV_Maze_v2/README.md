@@ -40,6 +40,7 @@ isn't called again for 5 minutes.
 | **Person** `/person/<id>` | Cast explorer: bio facts and every show they've appeared in, with character names |
 | **Tonight** `/tonight` | TV guide by country (10 countries) or worldwide streaming, from yesterday to 6 days ahead, grouped by local time |
 | **Watchlist** `/watchlist` | Saved shows grouped into *Airing this week*, *Coming later* and *No upcoming episodes*, with an `.ics` calendar export |
+| **Charts** `/charts` | Every rated show on TVmaze ranked five ways (top rated, most popular, hidden gems, long runners, fresh picks), filtered by mood, genre, region and status. Top-three podium, a reason to watch on every show, episode counts and binge time, and a *Surprise me* button |
 | **Compare** `/compare?a=&b=` | Head-to-head table (winners highlighted, shared genres marked) and both shows' episode ratings on one chart |
 
 Also:
@@ -60,13 +61,14 @@ TV_Maze_v2/
 ├── layout.py       Page shell: top bar, main area, footer, theme-before-paint script
 ├── callbacks.py    Every callback: URL router, search, watchlist, exports, binge, compare
 ├── views/          One module per page; each page function returns (title, layout)
-│   ├── home.py, search.py, show.py, person.py, tonight.py, watchlist.py, compare.py
+│   ├── home.py, search.py, show.py, person.py, tonight.py, watchlist.py, compare.py, rankings.py (the charts)
 │   └── watch_card.py   The where-to-watch card on the show page
 ├── components.py   Reusable UI pieces: cards, rails, badges, page header, links
 ├── charts.py       Plotly figures (ratings trend, heatmap, comparison)
 ├── services.py     Pure helpers: formatting, stats, binge maths, watchlist records, CSV/MD/ICS export
 ├── client.py       The only module that knows TVmaze URLs
 ├── watch.py        Optional TMDB client for UK where-to-watch data (fails soft)
+├── catalogue.py    Builds the charts from TVmaze's full show index in the background; saved in .cache/
 ├── cache.py        Thread-safe in-memory cache with expiry, shared by both clients
 ├── config.py       All constants and settings in one place (secrets come from .env)
 ├── test.py         QA checklist run that saves a dated results file
@@ -83,6 +85,14 @@ TV_Maze_v2/
 - Friendly `TVMazeError` messages instead of tracebacks.
 
 A show page is built from **one** request that embeds episodes, cast, crew, seasons, images, AKAs and the next and previous episodes.
+
+## The charts catalogue
+
+TVmaze has no "top rated" endpoint, so the charts are built from its full show index (about 390 pages).
+The first time the app starts, a background thread reads the index at TVmaze's rate limit (about 4 minutes and
+130 MB of downloads), keeps the roughly 12,000 rated shows, and saves them to `TV_Maze_v2/.cache/catalogue.json`
+(about 8 MB, ignored by git). The charts page fills in while this runs. After that the catalogue loads instantly and
+is rebuilt in the background once a week. Delete the file to force a rebuild.
 
 ## Tests
 

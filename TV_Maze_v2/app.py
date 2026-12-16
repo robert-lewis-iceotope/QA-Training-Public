@@ -16,6 +16,7 @@ import os
 from dash import Dash
 
 import callbacks  # noqa: F401 - importing registers the callbacks
+from catalogue import catalogue
 from config import FONTS
 from layout import INDEX_STRING, build_layout
 from watch import tmdb
@@ -38,4 +39,5 @@ app.layout = build_layout(tmdb.enabled)
 server = app.server
 
 if __name__ == "__main__":
+    catalogue.ensure_started()  # load the charts from disk, or start building them in the background
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "8052")), debug=False)

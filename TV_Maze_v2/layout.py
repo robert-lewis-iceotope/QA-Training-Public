@@ -34,8 +34,8 @@ try {
 </body>
 </html>"""
 
-NAV_ITEMS = ("discover", "tonight", "watchlist", "compare")
-"""Keys of the top-bar links; callbacks.py highlights the active one."""
+NAV_PATHS = {"discover": "/", "charts": "/charts", "tonight": "/tonight", "watchlist": "/watchlist", "compare": "/compare"}
+"""Top-bar links: key -> path. callbacks.py highlights the active one."""
 
 TMDB_NOTICE = "Where-to-watch data from JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB."
 
@@ -69,6 +69,7 @@ def _topbar() -> html.Header:
     nav = html.Nav(
         [
             _nav_link("Discover", "/", "discover"),
+            _nav_link("Charts", "/charts", "charts"),
             _nav_link("Tonight", "/tonight", "tonight"),
             _nav_link(["Watchlist", html.Span(id="wl-count", className="nav-count")], "/watchlist", "watchlist"),
             _nav_link("Compare", "/compare", "compare"),

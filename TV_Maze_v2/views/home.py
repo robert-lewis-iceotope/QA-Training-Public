@@ -9,6 +9,7 @@ from dash import dcc, html
 
 import components as ui
 import services as svc
+from catalogue import READY, catalogue
 from client import TVMazeError, client
 from config import FEATURED_SEARCHES
 from services import Show
@@ -58,6 +59,9 @@ def home_page(watchlist: list[dict[str, Any]], recent: list[str], viewed: list[d
                 dcc.Link("All streaming →", href="/tonight?mode=web", className="text-link"),
             )
         )
+    charts = _charts_rail(watched)
+    if charts:
+        blocks.append(charts)
     if viewed:
         blocks.append(
             ui.rail(
@@ -68,6 +72,22 @@ def home_page(watchlist: list[dict[str, Any]], recent: list[str], viewed: list[d
         )
     blocks.append(ui.tvmaze_credit())
     return "Discover", html.Div(blocks, className="page page-home")
+
+
+def _charts_rail(watched: set[int]) -> html.Section | None:
+    """The all-time top rated shows, once the charts catalogue has loaded."""
+    snap = catalogue.snapshot()
+    if snap.status != READY:
+        return None
+    top = svc.rank_chart(snap.shows, "top")[:RAIL_SIZE]
+    if not top:
+        return None
+    return ui.rail(
+        "Top rated of all time",
+        [ui.show_card(s, s["id"] in watched) for s in top],
+        "From the charts",
+        dcc.Link("See the charts →", href="/charts", className="text-link"),
+    )
 
 
 def _hero(recent: list[str], spotlight: Show | None, watched: set[int]) -> html.Section:

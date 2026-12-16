@@ -1,5 +1,6 @@
 """Page builders. Each page function returns ``(title, children)`` for the router in callbacks.py."""
 
+from views.rankings import charts_page
 from views.common import Page
 from views.compare import compare_page, compare_results
 from views.home import home_page
@@ -13,6 +14,7 @@ from views.watchlist import watchlist_page
 
 __all__ = [
     "Page",
+    "charts_page",
     "compare_page",
     "compare_results",
     "home_page",

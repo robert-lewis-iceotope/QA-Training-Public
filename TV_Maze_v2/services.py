@@ -9,12 +9,24 @@ import csv
 import io
 import math
 import re
+from bisect import bisect_left
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from statistics import mean
 from typing import Any, Iterable
 
-from config import TMDB_LOGO_ROOT, WATCH_GROUPS
+from config import (
+    CATALOGUE_SUMMARY_CHARS,
+    CHART_EPIC_MIN_YEARS,
+    CHART_FRESH_YEARS,
+    CHART_GEM_MAX_WEIGHT,
+    CHART_GEM_MIN_RATING,
+    CHART_MIN_WEIGHT,
+    CHART_MOODS,
+    CHART_STREAMING_REGION,
+    TMDB_LOGO_ROOT,
+    WATCH_GROUPS,
+)
 
 Show = dict[str, Any]
 Episode = dict[str, Any]
@@ -413,6 +425,125 @@ def popular_shows(entries: Iterable[dict[str, Any]], limit: int = 16) -> list[Sh
         seen.setdefault(show["id"], show)
     ranked = sorted(seen.values(), key=lambda s: (s.get("weight") or 0, rating_of(s) or 0), reverse=True)
     return ranked[:limit]
+
+
+# -------------------------------------------------------------------- charts
+
+def catalogue_entry(show: Show, summary_chars: int = CATALOGUE_SUMMARY_CHARS) -> dict[str, Any] | None:
+    """A trimmed copy of a show from TVmaze's index for the charts, or None if it has no rating."""
+    rating = rating_of(show)
+    if rating is None or not show.get("id"):
+        return None
+    channel = network(show)
+    summary = clean_html(show.get("summary"))
+    if len(summary) > summary_chars:
+        summary = summary[:summary_chars].rsplit(" ", 1)[0] + "…"
+    return {
+        "id": show["id"],
+        "name": show.get("name") or "Untitled",
+        "rating": {"average": rating},
+        "weight": show.get("weight") or 0,
+        "genres": [g for g in show.get("genres") or [] if isinstance(g, str)],
+        "type": show.get("type"),
+        "language": show.get("language"),
+        "status": show.get("status"),
+        "premiered": show.get("premiered"),
+        "ended": show.get("ended"),
+        "averageRuntime": show_runtime(show),
+        "network": {"name": channel.get("name"), "country": channel.get("country")} if channel.get("name") else None,
+        "streaming": bool(show.get("webChannel")) and not show.get("network"),
+        "image": {"medium": show_image(show, "medium")} if show_image(show, "medium") else None,
+        "summary": summary,
+    }
+
+
+def chart_region(entry: Show) -> str:
+    """Country code of the show's network, ``CHART_STREAMING_REGION`` for global streamers, else ""."""
+    code = ((entry.get("network") or {}).get("country") or {}).get("code")
+    if code:
+        return code
+    return CHART_STREAMING_REGION if entry.get("streaming") else ""
+
+
+def matches_category(entry: Show, category: str | None, moods: dict[str, Any] = CHART_MOODS) -> bool:
+    """True when the show fits a mood key or a genre name (or no category is chosen)."""
+    if not category:
+        return True
+    genres = entry.get("genres") or []
+    if category in moods:
+        return any(g in genres for g in moods[category][2])
+    return category in genres
+
+
+def rank_chart(
+    entries: Iterable[Show],
+    sort: str,
+    region: str | None = None,
+    category: str | None = None,
+    status: str | None = None,
+    today: date | None = None,
+) -> list[Show]:
+    """Filter catalogue entries and order them for one chart.
+
+    ``sort`` is a ``CHART_SORTS`` key; ``region`` a country code or
+    ``CHART_STREAMING_REGION``; ``category`` a mood key or genre; ``status``
+    "Running" or "Ended". Popularity thresholds come from config.
+    """
+    today = today or date.today()
+    min_weight = CHART_MIN_WEIGHT.get(sort, 0)
+
+    def keep(e: Show) -> bool:
+        if (e.get("weight") or 0) < min_weight:
+            return False
+        if region and chart_region(e) != region:
+            return False
+        if status and e.get("status") != status:
+            return False
+        if not matches_category(e, category):
+            return False
+        if sort == "gems":
+            return (e.get("weight") or 0) <= CHART_GEM_MAX_WEIGHT and (rating_of(e) or 0) >= CHART_GEM_MIN_RATING
+        if sort == "epic":
+            return (years_on_air(e, today) or 0) >= CHART_EPIC_MIN_YEARS
+        if sort == "fresh":
+            premiered = parse_date(e.get("premiered"))
+            return bool(premiered and premiered.year >= today.year - CHART_FRESH_YEARS)
+        return True
+
+    chosen = [e for e in entries if keep(e)]
+    if sort == "popular":
+        return sorted(chosen, key=lambda e: (e.get("weight") or 0, rating_of(e) or 0), reverse=True)
+    return sorted(chosen, key=lambda e: (rating_of(e) or 0, e.get("weight") or 0), reverse=True)
+
+
+def top_share(rating: float | None, sorted_ratings: list[float]) -> float | None:
+    """Share of rated shows (0-1) rated at least ``rating``: 0.01 means "top 1%"."""
+    if rating is None or not sorted_ratings:
+        return None
+    return 1 - bisect_left(sorted_ratings, rating) / len(sorted_ratings)
+
+
+def pitch_lines(entry: Show, share: float | None, today: date | None = None, limit: int = 2) -> list[str]:
+    """Short reasons to watch a show, most persuasive first."""
+    reasons: list[str] = []
+    if share is not None:
+        for cut in (0.01, 0.05, 0.10):
+            if share <= cut:
+                reasons.append(f"Top {cut:.0%} of all rated shows")
+                break
+    if (entry.get("weight") or 0) >= 99:
+        reasons.append("A fan favourite")
+    years = years_on_air(entry, today)
+    if entry.get("status") == "Running":
+        reasons.append("New episodes still coming")
+    elif entry.get("status") == "Ended":
+        reasons.append("Complete story: binge it start to finish")
+    if years and years >= 10:
+        reasons.append(f"{years} years on air")
+    runtime = show_runtime(entry)
+    if runtime and runtime <= 30:
+        reasons.append("Bite-size episodes")
+    return reasons[:limit]
 
 
 # ------------------------------------------------------------------ exports

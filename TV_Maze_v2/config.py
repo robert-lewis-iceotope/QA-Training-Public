@@ -82,6 +82,52 @@ WATCH_GROUPS = (
 )
 
 # ---------------------------------------------------------------------------
+# Charts catalogue (catalogue.py)
+# ---------------------------------------------------------------------------
+# The charts page ranks shows from TVmaze's full index (about 390 pages of 250
+# shows). It is crawled once in the background, trimmed to rated shows and
+# saved here, then refreshed when older than CATALOGUE_MAX_AGE_DAYS.
+CATALOGUE_PATH = Path(__file__).resolve().parent / ".cache" / "catalogue.json"
+CATALOGUE_MAX_AGE_DAYS = 7
+CATALOGUE_MAX_PAGES = 600  # safety stop; the index ends well before this
+CATALOGUE_ESTIMATED_PAGES = 390  # for the progress bar while building
+CATALOGUE_PUBLISH_EVERY = 20  # pages between partial updates while building
+CATALOGUE_SUMMARY_CHARS = 220
+
+# ---------------------------------------------------------------------------
+# Charts page (views/rankings.py)
+# ---------------------------------------------------------------------------
+# Sort orders: key -> (label, kicker shown above the results).
+CHART_SORTS = {
+    "top": ("Top rated", "The highest-rated shows people actually watch"),
+    "popular": ("Most popular", "What everyone is watching on TVmaze"),
+    "gems": ("Hidden gems", "Brilliant shows that slipped under the radar"),
+    "epic": ("Long runners", "Years of episodes to sink into"),
+    "fresh": ("Fresh picks", "Highly rated shows from the last three years"),
+}
+# TVmaze "weight" (0-100) is a popularity score. These thresholds keep
+# little-watched shows with a handful of perfect scores out of the top lists.
+CHART_MIN_WEIGHT = {"top": 96, "popular": 0, "gems": 60, "epic": 95, "fresh": 93}
+CHART_GEM_MAX_WEIGHT = 92
+CHART_GEM_MIN_RATING = 8.0
+CHART_EPIC_MIN_YEARS = 8
+CHART_FRESH_YEARS = 3
+CHART_PAGE_SIZE = 12  # results per "page"; "Show more" adds another
+CHART_MAX_RESULTS = 60
+CHART_SURPRISE_POOL = 40  # "Surprise me" picks from this many top results
+CHART_GENRE_CHIPS = 16  # most common genres offered as category chips
+CHART_STREAMING_REGION = "WW"  # region code for streaming services with no country
+# Moods: key -> (label, icon, genres). A mood matches a show with any of its genres.
+CHART_MOODS = {
+    "edge": ("Edge of your seat", "🔪", ("Thriller", "Crime", "Mystery", "Horror", "Espionage")),
+    "laugh": ("Make me laugh", "😂", ("Comedy",)),
+    "mind": ("Mind-bending", "🌀", ("Science-Fiction", "Supernatural", "Fantasy")),
+    "heart": ("Feel-good", "💛", ("Family", "Romance", "Music")),
+    "epic": ("Epic adventure", "⚔️", ("Adventure", "Action", "War", "History")),
+    "real": ("Real stories", "🌍", ("Nature", "Travel", "Food", "Sports")),
+}
+
+# ---------------------------------------------------------------------------
 # Dash app (app.py, callbacks.py)
 # ---------------------------------------------------------------------------
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap"

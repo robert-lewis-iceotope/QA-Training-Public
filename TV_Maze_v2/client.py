@@ -77,8 +77,14 @@ class TVMazeClient:
     def clear_cache(self) -> None:
         self._cache.clear()
 
-    def get(self, path: str, params: dict[str, Any] | None = None) -> Any:
-        """GET a TVmaze path, served from cache when fresh. Returns None on 404."""
+    def get(self, path: str, params: dict[str, Any] | None = None, *, use_cache: bool = True) -> Any:
+        """GET a TVmaze path, served from cache when fresh. Returns None on 404.
+
+        Pass ``use_cache=False`` for large one-off reads (the show index) that
+        would only fill the in-memory cache.
+        """
+        if not use_cache:
+            return self._request(path, params)
         key = self._cache_key(path, params)
         data = self._cache.get(key)
         if data is MISSING:
@@ -155,6 +161,19 @@ class TVMazeClient:
     def get_show(self, show_id: int, embeds: tuple[str, ...] = PROFILE_EMBEDS) -> dict[str, Any] | None:
         """A show, with the requested ``_embedded`` resources."""
         return self._get_dict(f"shows/{int(show_id)}", {"embed[]": list(embeds)} if embeds else None)
+
+    def get_show_index(self, page: int) -> list[dict[str, Any]] | None:
+        """One page (about 250 shows, by id) of TVmaze's full show index; None past the last page.
+
+        Not cached: catalogue.py keeps its own trimmed copy on disk.
+        """
+        data = self.get("shows", {"page": int(page)}, use_cache=False)
+        return data if isinstance(data, list) else None
+
+    def get_episode_count(self, show_id: int) -> int:
+        """Number of episodes TVmaze lists for a show (specials excluded)."""
+        data = self.get(f"shows/{int(show_id)}/episodes")
+        return len(data) if isinstance(data, list) else 0
 
     def get_show_summary(self, show_id: int) -> dict[str, Any] | None:
         """A show with only its next and previous episode (for the watchlist)."""

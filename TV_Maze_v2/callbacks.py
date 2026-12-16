@@ -6,8 +6,10 @@ tools), then the small client-side ones (theme, page title, active nav link).
 
 from __future__ import annotations
 
+import json
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from typing import Any
 from urllib.parse import parse_qs, quote
@@ -18,9 +20,11 @@ from dash.exceptions import PreventUpdate
 import components as ui
 import services as svc
 import views
+from catalogue import BUILDING, catalogue
 from client import TVMazeError, client
 from config import MAX_RECENT, MAX_VIEWED
-from layout import NAV_ITEMS
+from layout import NAV_PATHS
+from views.rankings import charts_body, clean_params
 
 log = logging.getLogger(__name__)
 
@@ -86,6 +90,9 @@ def route(pathname: str | None, search: str | None, watchlist: list | None, rece
             day = param("day", "0")
             day_offset = int(day) if re.fullmatch(r"-?\d+", day) else 0
             title, page = views.tonight_page(param("country", "GB"), param("mode", "tv"), day_offset, watchlist)
+        elif path == "/charts":
+            chart = clean_params(param("sort"), param("region"), param("cat"), param("status"), _int_or_none(param("n")))
+            title, page = views.charts_page(chart, watchlist)
         elif path == "/watchlist":
             title, page = views.watchlist_page(watchlist)
         elif path == "/compare":
@@ -284,6 +291,64 @@ def compare_search(query, keep_id):
         return [html.P(str(exc), className="inline-error")]
 
 
+# ===================================================================== Charts
+
+@callback(
+    Output("charts-body", "children"),
+    Output("charts-refresh", "disabled"),
+    Input("charts-refresh", "n_intervals"),
+    State("charts-params", "data"),
+    State("watchlist", "data"),
+    prevent_initial_call=True,
+)
+def refresh_charts(_n, params, watchlist):
+    """Re-rank while the catalogue is still being built; stop polling once it's ready."""
+    snap = catalogue.snapshot()
+    return charts_body(params, watchlist or [], snap), snap.status != BUILDING
+
+
+@callback(
+    Output({"type": "chart-eps", "id": ALL}, "children"),
+    Input("charts-ids", "data"),
+    State({"type": "chart-eps", "id": ALL}, "id"),
+)
+def chart_episodes(shown, slot_ids):
+    """Episode count and binge time for the shows on screen (TVmaze's index doesn't include them)."""
+    runtimes = {int(sid): runtime for sid, runtime in shown or []}
+
+    def count(show_id: int) -> tuple[int, int | None]:
+        try:
+            return show_id, client.get_episode_count(show_id)
+        except TVMazeError:
+            return show_id, None
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        counts = dict(pool.map(count, runtimes))
+    labels = []
+    for slot in slot_ids:
+        episodes = counts.get(int(slot["id"]))
+        if not episodes:
+            labels.append("")
+            continue
+        binge = svc.format_duration(episodes * runtimes.get(int(slot["id"]), 0))
+        labels.append(f"{episodes:,} episodes" + (f" · {binge} to binge" if binge != "—" else ""))
+    return labels
+
+
+clientside_callback(
+    """
+    function(n, pool) {
+        if (!n || !pool || !pool.length) { return window.dash_clientside.no_update; }
+        return '/show/' + pool[Math.floor(Math.random() * pool.length)];
+    }
+    """,
+    Output("url", "href", allow_duplicate=True),
+    Input("charts-surprise", "n_clicks"),
+    State("charts-pool", "data"),
+    prevent_initial_call=True,
+)
+
+
 # ========================================================== Client-side bits
 
 clientside_callback(
@@ -322,14 +387,15 @@ clientside_callback(
     """
     function(path) {
         path = path || '/';
-        var active = {discover: path === '/', tonight: path.indexOf('/tonight') === 0,
-                      watchlist: path.indexOf('/watchlist') === 0, compare: path.indexOf('/compare') === 0};
+        var paths = %s;
         window.scrollTo({top: 0, behavior: 'instant'});
-        return ['discover', 'tonight', 'watchlist', 'compare'].map(function(k) {
-            return 'nav-link' + (active[k] ? ' is-active' : '');
+        return Object.keys(paths).map(function(k) {
+            var p = paths[k];
+            var active = p === '/' ? path === '/' : path.indexOf(p) === 0;
+            return 'nav-link' + (active ? ' is-active' : '');
         });
     }
-    """,
-    *[Output(f"nav-{key}", "className") for key in NAV_ITEMS],
+    """ % json.dumps(NAV_PATHS),
+    *[Output(f"nav-{key}", "className") for key in NAV_PATHS],
     Input("url", "pathname"),
 )
