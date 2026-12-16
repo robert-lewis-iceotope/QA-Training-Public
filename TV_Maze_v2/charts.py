@@ -38,12 +38,18 @@ def graph(fig: go.Figure) -> dcc.Graph:
 
 
 def _rated(episodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Aired episodes that have a rating."""
     return [ep for ep in episodes if svc.rating_of(ep) is not None and svc.is_aired(ep)]
+
+
+def _rated_in_seasons(episodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rated, aired episodes that belong to a numbered season (no specials), in order."""
+    return [ep for ep in _rated(episodes) if isinstance(ep.get("season"), int)]
 
 
 def rating_trend(episodes: list[dict[str, Any]]) -> go.Figure | None:
     """Rating of every aired episode in order, with alternating season bands."""
-    rated = [ep for ep in _rated(episodes) if isinstance(ep.get("season"), int)]
+    rated = _rated_in_seasons(episodes)
     if len(rated) < 2:
         return None
     xs = list(range(1, len(rated) + 1))
@@ -63,12 +69,7 @@ def rating_trend(episodes: list[dict[str, Any]]) -> go.Figure | None:
     )
 
     # Season bands with a label at the top of each.
-    bounds: list[tuple[int, int, int]] = []
-    for i, ep in enumerate(rated, start=1):
-        if bounds and bounds[-1][0] == ep["season"]:
-            bounds[-1] = (ep["season"], bounds[-1][1], i)
-        else:
-            bounds.append((ep["season"], i, i))
+    bounds = _season_bounds(rated)
     label_every = max(1, len(bounds) // 14 + 1)
     for idx, (season, first, last) in enumerate(bounds):
         if idx % 2 == 0:
@@ -93,6 +94,17 @@ def rating_trend(episodes: list[dict[str, Any]]) -> go.Figure | None:
         hovermode="closest",
     )
     return fig
+
+
+def _season_bounds(episodes: list[dict[str, Any]]) -> list[tuple[int, int, int]]:
+    """``(season, first x, last x)`` for each run of episodes, x counted from 1."""
+    bounds: list[tuple[int, int, int]] = []
+    for x, ep in enumerate(episodes, start=1):
+        if bounds and bounds[-1][0] == ep["season"]:
+            bounds[-1] = (ep["season"], bounds[-1][1], x)
+        else:
+            bounds.append((ep["season"], x, x))
+    return bounds
 
 
 def rating_heatmap(episodes: list[dict[str, Any]]) -> go.Figure | None:
@@ -145,7 +157,7 @@ def compare_trend(a: dict[str, Any], b: dict[str, Any]) -> go.Figure | None:
     fig = go.Figure()
     plotted = 0
     for color, show in zip(SERIES, (a, b)):
-        rated = [ep for ep in _rated(svc.embedded(show, "episodes") or []) if isinstance(ep.get("season"), int)]
+        rated = _rated_in_seasons(svc.embedded(show, "episodes") or [])
         if not rated:
             continue
         plotted += 1

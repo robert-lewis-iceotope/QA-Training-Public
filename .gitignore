@@ -1,4 +1,9 @@
 __pycache__/
-*.py[cod].venv/.pytest_cache/
+*.py[cod]
+.venv/
+.pytest_cache/
 .cache/
 
+# Local secrets (API keys, tokens)
+.env
+TV_Maze_v2/test_results/

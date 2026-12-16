@@ -1,16 +1,40 @@
-"""Reusable UI building blocks."""
+"""Reusable UI building blocks shared by the pages in views/."""
 
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import quote
 
 from dash import dcc, html
 
 import services as svc
 
+# ----------------------------------------------------------------------- links
+
 
 def show_href(show_id: Any, tab: str | None = None) -> str:
     return f"/show/{show_id}" + (f"?tab={tab}" if tab and tab != "overview" else "")
+
+
+def search_href(query: str) -> str:
+    return f"/search?q={quote(query)}"
+
+
+def compare_href(a_id: Any, b_id: Any = None) -> str:
+    """The compare page with show A (and B) chosen. ``a_id`` may be None."""
+    if a_id and b_id:
+        return f"/compare?a={a_id}&b={b_id}"
+    return f"/compare?a={a_id or b_id}"
+
+
+def external_link(children: Any, href: str | None, class_name: str | None = None, **props: Any) -> html.A:
+    """A link that opens in a new tab without sending a referrer."""
+    if class_name:
+        props["className"] = class_name
+    return html.A(children, href=href, target="_blank", rel="noreferrer", **props)
+
+
+# --------------------------------------------------------------------- pieces
 
 
 def poster(item: dict[str, Any], size: str = "medium", class_name: str = "poster") -> html.Img | html.Div:
@@ -101,34 +125,34 @@ def show_card(
     )
 
 
+def section(title: str, children: Any, kicker: str | None = None, action: Any = None, class_name: str = "") -> html.Section:
+    """A titled block: optional kicker above the title, optional action on the right."""
+    head = html.Div(
+        [html.Div([html.Div(kicker, className="kicker") if kicker else None, html.H2(title, className="section-title")]), action],
+        className="section-head",
+    )
+    return html.Section([head, children], className=f"block {class_name}".strip())
+
+
 def rail(title: str, children: list[Any], kicker: str | None = None, action: Any = None, class_name: str = "") -> html.Section:
     """A titled, horizontally scrolling row of cards."""
-    return html.Section(
-        [
-            html.Div(
-                [
-                    html.Div([html.Div(kicker, className="kicker") if kicker else None, html.H2(title, className="section-title")]),
-                    action,
-                ],
-                className="section-head",
-            ),
-            html.Div(children, className="rail", tabIndex="0"),
-        ],
-        className=f"block {class_name}".strip(),
-    )
+    return section(title, html.Div(children, className="rail", tabIndex="0"), kicker, action, class_name)
 
 
-def section(title: str, children: Any, kicker: str | None = None, action: Any = None, class_name: str = "") -> html.Section:
-    return html.Section(
-        [
-            html.Div(
-                [html.Div([html.Div(kicker, className="kicker") if kicker else None, html.H2(title, className="section-title")]), action],
-                className="section-head",
-            ),
-            children,
-        ],
-        className=f"block {class_name}".strip(),
-    )
+def page_head(kicker: str, title: Any, sub: str, action: Any = None) -> html.Div:
+    """The kicker, title and subtitle at the top of a page, with an optional action button."""
+    copy = [html.Div(kicker, className="kicker"), html.H1(title, className="page-title"), html.P(sub, className="page-sub")]
+    if action is None:
+        return html.Div(copy, className="page-head")
+    return html.Div([html.Div(copy), action], className="page-head with-action")
+
+
+def backdrop(url: str | None) -> list[html.Div]:
+    """The blurred background image and shade behind a hero section."""
+    return [
+        html.Div(className="hero-bg", style={"backgroundImage": f"url('{url}')"} if url else {}),
+        html.Div(className="hero-shade"),
+    ]
 
 
 def stat_tile(label: str, value: str, hint: str | None = None) -> html.Div:
@@ -158,6 +182,10 @@ def empty_state(title: str, message: str, actions: list[Any] | None = None, icon
         ],
         className="empty-state",
     )
+
+
+def not_found_state(title: str, message: str) -> html.Div:
+    return empty_state(title, message, [dcc.Link("Back to Discover", href="/", className="btn btn-primary")])
 
 
 def error_state(message: str, retry_href: str = "/") -> html.Div:
@@ -192,6 +220,6 @@ def search_box(box_id: str, placeholder: str, class_name: str = "", autofocus: b
 
 def tvmaze_credit(url: str | None = None) -> html.P:
     return html.P(
-        ["Show data from ", html.A("TVmaze", href=url or "https://www.tvmaze.com/", target="_blank", rel="noreferrer"), " · CC BY-SA 4.0"],
+        ["Show data from ", external_link("TVmaze", url or "https://www.tvmaze.com/"), " · CC BY-SA 4.0"],
         className="credit",
     )

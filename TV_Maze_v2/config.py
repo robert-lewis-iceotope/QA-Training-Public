@@ -7,6 +7,25 @@ Change values in this file rather than in the modules themselves.
 from __future__ import annotations
 
 import os
+from pathlib import Path
+
+
+def _load_env_file(path: Path) -> None:
+    """Load KEY=VALUE lines from a local, git-ignored .env file into os.environ.
+
+    Real environment variables win, so this never overrides one already set.
+    """
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_env_file(Path(__file__).resolve().parent / ".env")
 
 # ---------------------------------------------------------------------------
 # TVmaze API client (client.py)
@@ -40,7 +59,8 @@ SUMMARY_EMBEDS = ("nextepisode", "previousepisode")
 # Where to watch: TMDB watch providers (watch.py)
 # ---------------------------------------------------------------------------
 # Optional. Get a free key at https://www.themoviedb.org/settings/api and set
-# it in the TMDB_API_KEY environment variable. Either the v3 "API key" or the
+# it in the TMDB_API_KEY environment variable, or as TMDB_API_KEY=... in a
+# git-ignored TV_Maze_v2/.env file. Either the v3 "API key" or the
 # v4 "API read access token" works. Without one, the show page falls back to
 # the streaming service TVmaze lists as the show's original home.
 TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "")
@@ -62,14 +82,14 @@ WATCH_GROUPS = (
 )
 
 # ---------------------------------------------------------------------------
-# Dash app (app.py)
+# Dash app (app.py, callbacks.py)
 # ---------------------------------------------------------------------------
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
 MAX_RECENT = 8
 MAX_VIEWED = 16
 
 # ---------------------------------------------------------------------------
-# Page views (views.py)
+# Page views (views/)
 # ---------------------------------------------------------------------------
 COUNTRIES = [
     ("GB", "United Kingdom"), ("US", "United States"), ("CA", "Canada"), ("AU", "Australia"),
@@ -94,3 +114,17 @@ BLUE_RAMP = [
 TEXT = "#8d93a0"
 GRID = "rgba(141,147,160,0.16)"
 GRAPH_CONFIG = {"displayModeBar": False, "responsive": True}
+
+# ---------------------------------------------------------------------------
+# Automated test run (test.py)
+# ---------------------------------------------------------------------------
+# The search the test run performs, and the lowest TVmaze rating (0-10) a
+# show may have to count as a result.
+TEST_SEARCH_TERM = "Severance"
+TEST_MIN_RATING = 7.0
+# Where test.py saves its report. Set TEST_RESULTS_DIR in .env to save
+# somewhere else (for example a synced SharePoint folder).
+TEST_RESULTS_DIR = os.environ.get("TEST_RESULTS_DIR", str(Path(__file__).resolve().parent / "test_results"))
+# Optional: the HTTP trigger URL of the Power Automate flow. When set, test.py
+# calls it after saving the report and checks the response.
+POWER_AUTOMATE_FLOW_URL = os.environ.get("POWER_AUTOMATE_FLOW_URL", "")
