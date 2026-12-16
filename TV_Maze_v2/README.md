@@ -23,6 +23,9 @@ $env:TMDB_API_KEY = "your key or API read access token"
 python TV_Maze_v2/app.py
 ```
 
+Or put `TMDB_API_KEY=your-token` in `TV_Maze_v2/.env`. Git ignores that file, so the token stays out of the
+public repo. A real environment variable takes priority over the file.
+
 Without a key the app works as before. Shows made by a streaming service still show that service as their original home.
 The card loads after the rest of the page, so a slow TMDB never holds the page up. After a TMDB error it
 isn't called again for 5 minutes.
