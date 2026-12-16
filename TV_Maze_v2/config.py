@@ -82,14 +82,14 @@ WATCH_GROUPS = (
 )
 
 # ---------------------------------------------------------------------------
-# Dash app (app.py)
+# Dash app (app.py, callbacks.py)
 # ---------------------------------------------------------------------------
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
 MAX_RECENT = 8
 MAX_VIEWED = 16
 
 # ---------------------------------------------------------------------------
-# Page views (views.py)
+# Page views (views/)
 # ---------------------------------------------------------------------------
 COUNTRIES = [
     ("GB", "United Kingdom"), ("US", "United States"), ("CA", "Canada"), ("AU", "Australia"),

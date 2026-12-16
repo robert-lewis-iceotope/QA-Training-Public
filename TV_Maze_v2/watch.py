@@ -24,6 +24,7 @@ from typing import Any
 
 import requests
 
+from cache import MISSING, TTLCache
 from config import (
     CACHE_TTL_SECONDS,
     TMDB_API_KEY,
@@ -64,12 +65,10 @@ class TMDBClient:
         # a v3 "API key" goes in the query string.
         if self._uses_bearer():
             self.session.headers["Authorization"] = f"Bearer {self.api_key}"
-        self.cache_ttl = cache_ttl
         self.timeout = timeout
         self.cooldown = cooldown
-        self.max_entries = max_entries
-        self._cache: dict[tuple[Any, ...], tuple[float, Any]] = {}
-        self._lock = threading.Lock()
+        self._cache = TTLCache(cache_ttl, max_entries)
+        self._lock = threading.Lock()  # guards _down_until
         self._down_until = 0.0
 
     @property
@@ -80,8 +79,8 @@ class TMDBClient:
         return self.api_key.startswith("eyJ")
 
     def clear_cache(self) -> None:
+        self._cache.clear()
         with self._lock:
-            self._cache.clear()
             self._down_until = 0.0
 
     # ------------------------------------------------------------------ core
@@ -92,25 +91,14 @@ class TMDBClient:
             self._down_until = time.monotonic() + self.cooldown
         return TMDBUnavailable(reason)
 
-    def _store(self, key: tuple[Any, ...], data: Any) -> None:
-        now = time.monotonic()
-        with self._lock:
-            if len(self._cache) >= self.max_entries:
-                for k in [k for k, (expires, _) in self._cache.items() if expires <= now]:
-                    del self._cache[k]
-                while len(self._cache) >= self.max_entries:
-                    del self._cache[next(iter(self._cache))]  # oldest first
-            self._cache[key] = (now + self.cache_ttl, data)
-
     def get(self, path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         """GET a TMDB path as a dict; ``{}`` on 404. Raises TMDBUnavailable on failure."""
         key = (path, tuple(sorted((params or {}).items())))
-        now = time.monotonic()
+        cached = self._cache.get(key)
+        if cached is not MISSING:
+            return cached
         with self._lock:
-            hit = self._cache.get(key)
-            if hit and hit[0] > now:
-                return hit[1]
-            if now < self._down_until:
+            if time.monotonic() < self._down_until:
                 raise TMDBUnavailable("cooling down")
         query = dict(params or {})
         if not self._uses_bearer():
@@ -131,7 +119,7 @@ class TMDBClient:
                 raise self._fail("invalid JSON", path) from None
             if not isinstance(data, dict):
                 raise self._fail("unexpected JSON", path)
-        self._store(key, data)
+        self._cache.set(key, data)
         return data
 
     # ------------------------------------------------------------- endpoints

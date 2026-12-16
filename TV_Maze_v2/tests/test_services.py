@@ -144,6 +144,46 @@ class ShowTests(unittest.TestCase):
         self.assertEqual([s["id"] for s in svc.popular_shows(entries)], [2, 3, 1])
 
 
+class HelperTests(unittest.TestCase):
+    def test_age_on(self):
+        born = datetime(1980, 6, 15).date()
+        self.assertEqual(svc.age_on(born, datetime(2020, 6, 14).date()), 39)
+        self.assertEqual(svc.age_on(born, datetime(2020, 6, 15).date()), 40)
+
+    def test_show_runtime_prefers_average(self):
+        self.assertEqual(svc.show_runtime({"averageRuntime": 42, "runtime": 60}), 42)
+        self.assertEqual(svc.show_runtime({"runtime": 60}), 60)
+        self.assertIsNone(svc.show_runtime({}))
+        self.assertEqual(svc.episode_runtime({}, {"runtime": 30}), 30)
+        self.assertEqual(svc.episode_runtime({}), 0)
+
+    def test_upcoming_episodes(self):
+        future = ep(3, 1, airstamp="2030-01-01T21:00:00+00:00")
+        show = {"_embedded": {"episodes": [ep(1, 1), future]}}
+        self.assertEqual(svc.upcoming_episodes(show, NOW), [future])
+        self.assertEqual(svc.upcoming_episodes({}, NOW), [])
+
+    def test_next_air_time(self):
+        show = {"_embedded": {"nextepisode": ep(3, 1, airstamp="2030-01-01T21:00:00+00:00")}}
+        self.assertEqual(svc.next_air_time(show).year, 2030)
+        self.assertEqual(svc.next_air_time({}), svc.FAR_FUTURE)
+
+    def test_watchlist_records(self):
+        show = {"id": 7, "name": "Seven", "image": {"medium": "m.jpg", "original": "o.jpg"}}
+        entry = svc.watch_entry(show)
+        self.assertEqual(entry, {"id": 7, "name": "Seven", "image": "m.jpg"})
+        self.assertEqual(svc.stored_show(entry), {"id": 7, "name": "Seven", "image": {"medium": "m.jpg"}})
+        self.assertIsNone(svc.stored_show({"id": 8, "name": "Eight"})["image"])
+        self.assertEqual(svc.watched_ids([entry, {"id": "9"}, {"name": "no id"}]), {7, 9})
+        self.assertEqual(svc.watched_ids(None), set())
+
+    def test_remember_moves_to_front_and_limits(self):
+        self.assertEqual(svc.remember(["a", "B", "c"], "b", 3), ["b", "a", "c"])
+        self.assertEqual(svc.remember(["a", "b", "c"], "d", 3), ["d", "a", "b"])
+        items = [{"id": 1}, {"id": 2}]
+        self.assertEqual(svc.remember(items, {"id": 2}, 5, key=lambda i: i["id"]), [{"id": 2}, {"id": 1}])
+
+
 class ExportTests(unittest.TestCase):
     def test_episodes_csv(self):
         text = svc.episodes_csv(SHOW)

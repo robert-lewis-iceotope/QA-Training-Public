@@ -20,6 +20,7 @@ from typing import Any
 
 import requests
 
+from cache import MISSING, TTLCache
 from config import (
     API_ROOT,
     BACKOFF_SECONDS,
@@ -55,13 +56,11 @@ class TVMazeClient:
     ) -> None:
         self.session = session or requests.Session()
         self.session.headers["User-Agent"] = USER_AGENT
-        self.cache_ttl = cache_ttl
         self.max_calls = max_calls
         self.window = window
         self.backoff = backoff
         self.timeout = timeout
-        self._cache: dict[tuple[Any, ...], tuple[float, Any]] = {}
-        self._cache_lock = threading.Lock()
+        self._cache = TTLCache(cache_ttl)
         self._calls: deque[float] = deque()
         self._rate_lock = threading.Lock()
 
@@ -69,25 +68,22 @@ class TVMazeClient:
 
     @staticmethod
     def _cache_key(path: str, params: dict[str, Any] | None) -> tuple[Any, ...]:
-        items = []
-        for key, value in sorted((params or {}).items()):
-            items.append((key, tuple(value) if isinstance(value, (list, tuple)) else value))
-        return path, tuple(items)
+        items = tuple(
+            (key, tuple(value) if isinstance(value, (list, tuple)) else value)
+            for key, value in sorted((params or {}).items())
+        )
+        return path, items
 
     def clear_cache(self) -> None:
-        with self._cache_lock:
-            self._cache.clear()
+        self._cache.clear()
 
     def get(self, path: str, params: dict[str, Any] | None = None) -> Any:
         """GET a TVmaze path, served from cache when fresh. Returns None on 404."""
         key = self._cache_key(path, params)
-        with self._cache_lock:
-            hit = self._cache.get(key)
-            if hit and hit[0] > time.monotonic():
-                return hit[1]
-        data = self._request(path, params)
-        with self._cache_lock:
-            self._cache[key] = (time.monotonic() + self.cache_ttl, data)
+        data = self._cache.get(key)
+        if data is MISSING:
+            data = self._request(path, params)
+            self._cache.set(key, data)
         return data
 
     def _throttle(self) -> None:
@@ -101,6 +97,14 @@ class TVMazeClient:
                     self._calls.append(now)
                     return
                 time.sleep(max(0.0, self.window - (now - self._calls[0])))
+
+    def _get_list(self, path: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+        data = self.get(path, params)
+        return data if isinstance(data, list) else []
+
+    def _get_dict(self, path: str, params: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        data = self.get(path, params)
+        return data if isinstance(data, dict) else None
 
     def _request(self, path: str, params: dict[str, Any] | None) -> Any:
         url = f"{API_ROOT}/{path.lstrip('/')}"
@@ -142,46 +146,36 @@ class TVMazeClient:
 
     def search_shows(self, query: str) -> list[dict[str, Any]]:
         """Fuzzy search. Returns up to ten ``{"score", "show"}`` results."""
-        data = self.get("search/shows", {"q": query})
-        return data if isinstance(data, list) else []
+        return self._get_list("search/shows", {"q": query})
 
     def lookup_imdb(self, imdb_id: str) -> dict[str, Any] | None:
         """Find a show from an IMDb id such as ``tt0903747``."""
-        data = self.get("lookup/shows", {"imdb": imdb_id})
-        return data if isinstance(data, dict) else None
+        return self._get_dict("lookup/shows", {"imdb": imdb_id})
 
-    def get_show(
-        self, show_id: int, embeds: tuple[str, ...] = PROFILE_EMBEDS
-    ) -> dict[str, Any] | None:
+    def get_show(self, show_id: int, embeds: tuple[str, ...] = PROFILE_EMBEDS) -> dict[str, Any] | None:
         """A show, with the requested ``_embedded`` resources."""
-        params = {"embed[]": list(embeds)} if embeds else None
-        data = self.get(f"shows/{int(show_id)}", params)
-        return data if isinstance(data, dict) else None
+        return self._get_dict(f"shows/{int(show_id)}", {"embed[]": list(embeds)} if embeds else None)
 
     def get_show_summary(self, show_id: int) -> dict[str, Any] | None:
         """A show with only its next and previous episode (for the watchlist)."""
         return self.get_show(show_id, SUMMARY_EMBEDS)
 
     def get_person(self, person_id: int) -> dict[str, Any] | None:
-        data = self.get(f"people/{int(person_id)}")
-        return data if isinstance(data, dict) else None
+        return self._get_dict(f"people/{int(person_id)}")
 
     def get_person_credits(self, person_id: int) -> list[dict[str, Any]]:
-        data = self.get(f"people/{int(person_id)}/castcredits", {"embed": "show"})
-        return data if isinstance(data, list) else []
+        """Cast credits, each with its show embedded."""
+        return self._get_list(f"people/{int(person_id)}/castcredits", {"embed": "show"})
 
     def get_schedule(self, country: str, date: str) -> list[dict[str, Any]]:
         """Broadcast TV schedule for a country (ISO 3166-1 code) and YYYY-MM-DD date."""
-        data = self.get("schedule", {"country": country, "date": date})
-        return data if isinstance(data, list) else []
+        return self._get_list("schedule", {"country": country, "date": date})
 
     def get_web_schedule(self, date: str, country: str | None = None) -> list[dict[str, Any]]:
         """Streaming schedule for a date; global when no country is given."""
         params: dict[str, Any] = {"date": date}
         if country:
             params["country"] = country
-        data = self.get("schedule/web", params)
-        return data if isinstance(data, list) else []
-
+        return self._get_list("schedule/web", params)
 
 client = TVMazeClient()

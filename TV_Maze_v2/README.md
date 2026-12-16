@@ -54,16 +54,22 @@ Also:
 
 ```
 TV_Maze_v2/
-├── app.py          Dash app shell, URL router and callbacks
-├── views.py        One builder per page; returns (title, layout)
-├── components.py   Reusable UI pieces: cards, rails, badges, watch button
+├── app.py          Creates the Dash app and runs it
+├── layout.py       Page shell: top bar, main area, footer, theme-before-paint script
+├── callbacks.py    Every callback: URL router, search, watchlist, exports, binge, compare
+├── views/          One module per page; each page function returns (title, layout)
+│   ├── home.py, search.py, show.py, person.py, tonight.py, watchlist.py, compare.py
+│   └── watch_card.py   The where-to-watch card on the show page
+├── components.py   Reusable UI pieces: cards, rails, badges, page header, links
 ├── charts.py       Plotly figures (ratings trend, heatmap, comparison)
-├── services.py     Pure helpers: formatting, stats, binge maths, CSV/MD/ICS export
+├── services.py     Pure helpers: formatting, stats, binge maths, watchlist records, CSV/MD/ICS export
 ├── client.py       The only module that knows TVmaze URLs
 ├── watch.py        Optional TMDB client for UK where-to-watch data (fails soft)
-├── config.py       All constants and settings in one place
+├── cache.py        Thread-safe in-memory cache with expiry, shared by both clients
+├── config.py       All constants and settings in one place (secrets come from .env)
+├── test.py         QA checklist run that saves a dated results file
 ├── assets/         styles.css (design tokens + both themes), app.js (shortcuts, countdowns, filter)
-└── tests/          unittest suites for services, client and watch (no network needed)
+└── tests/          unittest suites for services, cache, clients, pages and callbacks (no network needed)
 ```
 
 `client.py` follows the TVmaze rules from the brief:

@@ -19,6 +19,9 @@ from config import TMDB_LOGO_ROOT, WATCH_GROUPS
 Show = dict[str, Any]
 Episode = dict[str, Any]
 
+FAR_FUTURE = datetime.max.replace(tzinfo=timezone.utc)
+"""Sort key for "no date": after every real air time."""
+
 
 # --------------------------------------------------------------------- text
 
@@ -132,6 +135,11 @@ def year_range(show: Show) -> str:
     return f"{start} – present" if show.get("status") == "Running" else start
 
 
+def age_on(born: date, on: date) -> int:
+    """Whole years from ``born`` to ``on``."""
+    return on.year - born.year - ((on.month, on.day) < (born.month, born.day))
+
+
 def years_on_air(show: Show, today: date | None = None) -> int | None:
     start = parse_date(show.get("premiered"))
     if not start:
@@ -154,6 +162,11 @@ def format_duration(minutes: float | None) -> str:
 
 
 # ---------------------------------------------------------------- show data
+
+def show_runtime(show: Show) -> int | None:
+    """Typical episode length in minutes, if TVmaze knows it."""
+    return show.get("averageRuntime") or show.get("runtime") or None
+
 
 def network(show: Show) -> dict[str, Any]:
     return show.get("network") or show.get("webChannel") or {}
@@ -282,13 +295,24 @@ def episode_code(episode: Episode) -> str:
 
 
 def episode_runtime(episode: Episode, show: Show | None = None) -> int:
-    show = show or {}
-    return int(episode.get("runtime") or show.get("averageRuntime") or show.get("runtime") or 0)
+    """Episode length in minutes, falling back to the show's typical length, else 0."""
+    return int(episode.get("runtime") or show_runtime(show or {}) or 0)
 
 
 def is_aired(episode: Episode, now: datetime | None = None) -> bool:
     when = episode_datetime(episode)
     return bool(when and when <= (now or datetime.now(timezone.utc)))
+
+
+def upcoming_episodes(show: Show, now: datetime | None = None) -> list[Episode]:
+    """Embedded episodes that haven't aired yet."""
+    return [ep for ep in embedded(show, "episodes") or [] if not is_aired(ep, now)]
+
+
+def next_air_time(show: Show) -> datetime:
+    """When the show's next episode airs, or ``FAR_FUTURE`` (for sorting)."""
+    upcoming = embedded(show, "nextepisode")
+    return (episode_datetime(upcoming) if upcoming else None) or FAR_FUTURE
 
 
 def group_by_season(episodes: Iterable[Episode]) -> dict[int, list[Episode]]:
@@ -344,6 +368,30 @@ def days_to_finish(minutes: int, hours_per_day: float) -> int:
     return math.ceil(minutes / (hours_per_day * 60))
 
 
+# ---------------------------------------------- watchlist (browser storage)
+
+def watched_ids(watchlist: Iterable[dict[str, Any]] | None) -> set[int]:
+    """Ids of the shows in a stored watchlist."""
+    return {int(item["id"]) for item in watchlist or [] if item.get("id")}
+
+
+def watch_entry(show: Show) -> dict[str, Any]:
+    """The small record stored in the browser for the watchlist and recently viewed."""
+    return {"id": show.get("id"), "name": show.get("name"), "image": show_image(show, "medium")}
+
+
+def stored_show(item: dict[str, Any]) -> Show:
+    """Turn a stored record back into a minimal show dict for cards."""
+    image = item.get("image")
+    return {"id": item.get("id"), "name": item.get("name"), "image": {"medium": image} if image else None}
+
+
+def remember(items: list[Any], item: Any, limit: int, key: Any = None) -> list[Any]:
+    """Put ``item`` first in a most-recent-first list, dropping duplicates (case-insensitive for text)."""
+    key = key or (lambda x: x.lower() if isinstance(x, str) else x)
+    return [item, *(i for i in items if key(i) != key(item))][:limit]
+
+
 # ---------------------------------------------------------------- schedules
 
 def schedule_entries(raw: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -382,7 +430,7 @@ def episodes_csv(show: Show) -> str:
             ep.get("name", ""),
             ep.get("airdate", ""),
             ep.get("runtime") or "",
-            rating_of(ep) if rating_of(ep) is not None else "",
+            "" if rating_of(ep) is None else rating_of(ep),
             clean_html(ep.get("summary")),
         ])
     return buffer.getvalue()
