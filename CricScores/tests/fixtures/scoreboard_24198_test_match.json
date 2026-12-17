@@ -1,0 +1,375 @@
+{
+ "leagues": [
+  {
+   "id": "24198",
+   "uid": "s:200~l:24198",
+   "name": "England tour of South Africa 2026/27",
+   "abbreviation": "England in South Africa 2026-27",
+   "slug": "24198",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/leaguelogos/cricket/500/24198.png",
+     "width": 500,
+     "height": 500,
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": ""
+    }
+   ],
+   "classId": [
+    "1",
+    "2",
+    "11"
+   ],
+   "mappings": {
+    "contentlink": "24198",
+    "cricinfo": 1525641
+   },
+   "season": {},
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/24198/24198",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "squads",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/squad/index.html?object=1525641",
+     "text": "Squads",
+     "shortText": "Squads",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "fixtures",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/scores/series/24198/24198",
+     "text": "Fixtures",
+     "shortText": "Fixtures",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "statistics",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/series/1525641.html?view=records",
+     "text": "Statistics",
+     "shortText": "Statistics",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "videos",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/video_audio/index.html?class=series;object=1525641",
+     "text": "Videos",
+     "shortText": "Videos",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-12-09T00:00:00Z",
+   "calendarEndDate": "2027-01-15T00:00:00Z",
+   "calendar": [
+    "2026-12-09T00:00:00Z",
+    "2026-12-10T00:00:00Z",
+    "2026-12-11T00:00:00Z",
+    "2026-12-17T00:00:00Z",
+    "2026-12-18T00:00:00Z",
+    "2026-12-19T00:00:00Z",
+    "2026-12-20T00:00:00Z",
+    "2026-12-21T00:00:00Z",
+    "2026-12-26T00:00:00Z",
+    "2026-12-27T00:00:00Z",
+    "2026-12-28T00:00:00Z",
+    "2026-12-29T00:00:00Z",
+    "2026-12-30T00:00:00Z",
+    "2027-01-03T00:00:00Z",
+    "2027-01-04T00:00:00Z",
+    "2027-01-05T00:00:00Z",
+    "2027-01-06T00:00:00Z",
+    "2027-01-07T00:00:00Z",
+    "2027-01-10T00:00:00Z",
+    "2027-01-13T00:00:00Z",
+    "2027-01-15T00:00:00Z"
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "id": "1",
+   "uid": "s:200~t:1",
+   "location": "England",
+   "name": "England",
+   "nickname": "England",
+   "abbreviation": "ENG",
+   "displayName": "England",
+   "shortDisplayName": "ENG",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "1525671",
+   "uid": "s:200~e:1525671",
+   "date": "2026-12-17T08:00Z",
+   "endDate": "2026-12-22T23:59Z",
+   "name": "South Africa v England",
+   "shortName": "SA v ENG",
+   "description": "1st Test, England tour of South Africa at Johannesburg, Dec 17-21 2026",
+   "season": {
+    "year": 2026,
+    "type": 24198
+   },
+   "competitions": [
+    {
+     "id": "1525671",
+     "uid": "s:200~e:1525671~c:1525671",
+     "description": "1st Test",
+     "shortDescription": "1st Test,  at Johannesburg",
+     "date": "2026-12-17T08:00Z",
+     "endDate": "2026-12-22T23:59Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "attendance": 0,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "fastcastAvailable": true,
+     "recent": true,
+     "class": {
+      "internationalClassId": "1",
+      "generalClassId": "4",
+      "generalClassCard": "Test",
+      "name": "Test matches",
+      "eventType": "Test"
+     },
+     "venue": {
+      "id": "59120",
+      "fullName": "The Wanderers Stadium, Johannesburg",
+      "address": {
+       "city": "Johannesburg",
+       "state": "",
+       "country": "South Africa",
+       "summary": ""
+      },
+      "capacity": 28000,
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "3",
+       "uid": "s:200~e:1525671~c:1525671~t:3",
+       "type": "team",
+       "order": 2,
+       "homeAway": "home",
+       "winner": "false",
+       "score": "",
+       "team": {
+        "id": "3",
+        "uid": "s:200~t:3",
+        "location": "South Africa",
+        "name": "South Africa",
+        "abbreviation": "SA",
+        "displayName": "South Africa",
+        "shortDisplayName": "SA",
+        "isActive": true,
+        "countryCode": "ZA",
+        "color": "#ace411",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/3/south-africa",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/3.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 28.0,
+         "isBatting": false,
+         "description": "",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/24198/events/1525671/competitions/1525671/competitors/3/leaders"
+       },
+       "statistics": []
+      },
+      {
+       "id": "1",
+       "uid": "s:200~e:1525671~c:1525671~t:1",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": "false",
+       "score": "136/0 (28 ov)",
+       "team": {
+        "id": "1",
+        "uid": "s:200~t:1",
+        "location": "England",
+        "name": "England",
+        "abbreviation": "ENG",
+        "displayName": "England",
+        "shortDisplayName": "ENG",
+        "isActive": true,
+        "countryCode": "www",
+        "color": "#0673c1",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/1/england",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/1.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 0,
+         "runs": 136,
+         "overs": 28.0,
+         "isBatting": true,
+         "description": "",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/24198/events/1525671/competitions/1525671/competitors/1/leaders"
+       },
+       "statistics": []
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "period": 1,
+      "session": "Day 1",
+      "featuredAthletes": [],
+      "summary": "England won toss & batted",
+      "type": {
+       "id": "106",
+       "description": "Lunch",
+       "detail": "Live",
+       "shortDetail": "Live",
+       "state": "in"
+      }
+     },
+     "odds": [],
+     "broadcasts": [],
+     "notes": [],
+     "situation": {},
+     "startDate": "2026-12-17T08:00Z",
+     "broadcast": "",
+     "geoBroadcasts": [],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "match",
+      "live",
+      "summary",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/24198/game/1525671/south-africa-vs-england-1st-test-24198",
+     "text": "Summary",
+     "shortText": "Summary",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "league",
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/24198/24198",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "period": 1,
+    "session": "Day 1",
+    "summary": "England won toss & batted",
+    "type": {
+     "id": "106",
+     "description": "Lunch",
+     "detail": "Live",
+     "shortDetail": "Live",
+     "state": "in"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "Draft Kings",
+  "displayName": "Draft Kings",
+  "priority": 1
+ }
+}

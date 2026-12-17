@@ -1,0 +1,10 @@
+Cricket Score Monitor
+Competition: England tour of South Africa 2026/27 (league 24198)
+Generated:   17 Dec 2026 10:54 GMT
+Rules:       Only matches involving England
+Matches:     1 of 1
+
+South Africa v England (1st Test, The Wanderers Stadium, Johannesburg, started 17 Dec 2026 08:00)
+South Africa (yet to bat) v England 154/0 (30.6 ov)
+Status: Live (Day 1 Session 2)
+England won toss & batted

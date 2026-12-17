@@ -1,0 +1,707 @@
+{
+ "leagues": [
+  {
+   "id": "8044",
+   "uid": "s:200~l:8044",
+   "name": "Big Bash League",
+   "abbreviation": "BBL",
+   "slug": "8044",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/leaguelogos/cricket/500/8044.png",
+     "width": 500,
+     "height": 500,
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": ""
+    }
+   ],
+   "classId": [
+    6
+   ],
+   "mappings": {
+    "contentlink": "8044",
+    "cricinfo": 1545470
+   },
+   "season": {},
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/8044/season/2026/8044",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "squads",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/squad/index.html?object=1545470",
+     "text": "Squads",
+     "shortText": "Squads",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "table",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/table/series/8044/season/2026/8044",
+     "text": "Table",
+     "shortText": "Table",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "records",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/records/index.html?id=158;type=trophy",
+     "text": "Records",
+     "shortText": "Records",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "fixtures",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/scores/series/8044/season/2026/8044",
+     "text": "Fixtures",
+     "shortText": "Fixtures",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "statistics",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/series/1545470.html?view=records",
+     "text": "Statistics",
+     "shortText": "Statistics",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "videos",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/video_audio/index.html?class=series;object=1545470",
+     "text": "Videos",
+     "shortText": "Videos",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "season",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/series/index.html?search=Big+Bash+League;view=season",
+     "text": "Season",
+     "shortText": "Season",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-12-12T00:00:00Z",
+   "calendarEndDate": "2027-01-26T00:00:00Z",
+   "calendar": [
+    "2026-12-12T00:00:00Z",
+    "2026-12-15T00:00:00Z",
+    "2026-12-16T00:00:00Z",
+    "2026-12-17T00:00:00Z",
+    "2026-12-18T00:00:00Z",
+    "2026-12-19T00:00:00Z",
+    "2026-12-20T00:00:00Z",
+    "2026-12-21T00:00:00Z",
+    "2026-12-22T00:00:00Z",
+    "2026-12-23T00:00:00Z",
+    "2026-12-24T00:00:00Z",
+    "2026-12-26T00:00:00Z",
+    "2026-12-27T00:00:00Z",
+    "2026-12-28T00:00:00Z",
+    "2026-12-29T00:00:00Z",
+    "2026-12-30T00:00:00Z",
+    "2026-12-31T00:00:00Z",
+    "2027-01-01T00:00:00Z",
+    "2027-01-02T00:00:00Z",
+    "2027-01-03T00:00:00Z",
+    "2027-01-04T00:00:00Z",
+    "2027-01-05T00:00:00Z",
+    "2027-01-06T00:00:00Z",
+    "2027-01-07T00:00:00Z",
+    "2027-01-08T00:00:00Z",
+    "2027-01-09T00:00:00Z",
+    "2027-01-10T00:00:00Z",
+    "2027-01-11T00:00:00Z",
+    "2027-01-12T00:00:00Z",
+    "2027-01-13T00:00:00Z",
+    "2027-01-14T00:00:00Z",
+    "2027-01-15T00:00:00Z",
+    "2027-01-16T00:00:00Z",
+    "2027-01-17T00:00:00Z",
+    "2027-01-19T00:00:00Z",
+    "2027-01-20T00:00:00Z",
+    "2027-01-23T00:00:00Z",
+    "2027-01-26T00:00:00Z"
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "id": "509667",
+   "uid": "s:200~t:509667",
+   "location": "Australia",
+   "name": "Adelaide Strikers",
+   "nickname": "Adelaide Strikers",
+   "abbreviation": "AS",
+   "displayName": "Adelaide Strikers",
+   "shortDisplayName": "AS",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509667.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509668",
+   "uid": "s:200~t:509668",
+   "location": "Australia",
+   "name": "Brisbane Heat",
+   "nickname": "Brisbane Heat",
+   "abbreviation": "BH",
+   "displayName": "Brisbane Heat",
+   "shortDisplayName": "BH",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509668.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509669",
+   "uid": "s:200~t:509669",
+   "location": "Australia",
+   "name": "Hobart Hurricanes",
+   "nickname": "Hobart Hurricanes",
+   "abbreviation": "HH",
+   "displayName": "Hobart Hurricanes",
+   "shortDisplayName": "HH",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509669.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509671",
+   "uid": "s:200~t:509671",
+   "location": "Australia",
+   "name": "Melbourne Renegades",
+   "nickname": "Melbourne Renegades",
+   "abbreviation": "MR",
+   "displayName": "Melbourne Renegades",
+   "shortDisplayName": "MR",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509671.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509672",
+   "uid": "s:200~t:509672",
+   "location": "Australia",
+   "name": "Melbourne Stars",
+   "nickname": "Melbourne Stars",
+   "abbreviation": "MS",
+   "displayName": "Melbourne Stars",
+   "shortDisplayName": "MS",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509672.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509670",
+   "uid": "s:200~t:509670",
+   "location": "Australia",
+   "name": "Perth Scorchers",
+   "nickname": "Perth Scorchers",
+   "abbreviation": "PS",
+   "displayName": "Perth Scorchers",
+   "shortDisplayName": "PS",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509670.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509673",
+   "uid": "s:200~t:509673",
+   "location": "Australia",
+   "name": "Sydney Sixers",
+   "nickname": "Sydney Sixers",
+   "abbreviation": "SS",
+   "displayName": "Sydney Sixers",
+   "shortDisplayName": "SS",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509673.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "509674",
+   "uid": "s:200~t:509674",
+   "location": "Australia",
+   "name": "Sydney Thunder",
+   "nickname": "Sydney Thunder",
+   "abbreviation": "ST",
+   "displayName": "Sydney Thunder",
+   "shortDisplayName": "ST",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509674.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  }
+ ],
+ "standings": [
+  {
+   "team": {
+    "id": "509668",
+    "uid": "s:200~t:509668",
+    "location": "Australia",
+    "name": "Brisbane Heat",
+    "abbreviation": "BH",
+    "displayName": "Brisbane Heat",
+    "shortDisplayName": "BH",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509668.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/509668/brisbane-heat",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 6,
+     "displayValue": "6"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 0,
+     "displayValue": "0"
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "509669",
+    "uid": "s:200~t:509669",
+    "location": "Australia",
+    "name": "Hobart Hurricanes",
+    "abbreviation": "HH",
+    "displayName": "Hobart Hurricanes",
+    "shortDisplayName": "HH",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/509669.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/509669/hobart-hurricanes",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 7,
+     "displayValue": "7"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 0,
+     "displayValue": "0"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "1545501",
+   "uid": "s:200~e:1545501",
+   "date": "2026-12-17T08:15Z",
+   "endDate": "2026-12-18T23:59Z",
+   "name": "Hobart Hurricanes v Brisbane Heat",
+   "shortName": "HH v BH",
+   "description": "4th Match (N), Big Bash League at Hobart, Dec 17 2026",
+   "season": {
+    "year": 2026,
+    "type": 8044
+   },
+   "competitions": [
+    {
+     "id": "1545501",
+     "uid": "s:200~e:1545501~c:1545501",
+     "description": "4th Match",
+     "shortDescription": "4th Match,  (N) at Hobart",
+     "date": "2026-12-17T08:15Z",
+     "endDate": "2026-12-18T23:59Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "attendance": 0,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "fastcastAvailable": true,
+     "recent": true,
+     "class": {
+      "internationalClassId": "0",
+      "generalClassId": "6",
+      "generalClassCard": "Twenty20",
+      "name": "Twenty20 matches",
+      "eventType": "T20"
+     },
+     "venue": {
+      "id": "56407",
+      "fullName": "Bellerive Oval, Hobart",
+      "address": {
+       "city": "Hobart",
+       "state": "",
+       "country": "Australia",
+       "summary": "Derwent Street, Bellerive, TAS, 7018 (Phone: +61 3 6211 4000)"
+      },
+      "capacity": 15000,
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "509669",
+       "uid": "s:200~e:1545501~c:1545501~t:509669",
+       "type": "team",
+       "order": 1,
+       "homeAway": "home",
+       "winner": "false",
+       "score": "157/8",
+       "team": {
+        "id": "509669",
+        "uid": "s:200~t:509669",
+        "location": "Australia",
+        "name": "Hobart Hurricanes",
+        "abbreviation": "HH",
+        "displayName": "Hobart Hurricanes",
+        "shortDisplayName": "HH",
+        "isActive": true,
+        "countryCode": "AU",
+        "color": "#a11eb3",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/509669/hobart-hurricanes",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509669.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 8,
+         "runs": 157,
+         "overs": 20.0,
+         "isBatting": true,
+         "description": "complete",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 1.0,
+         "isBatting": false,
+         "description": "",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8044/events/1545501/competitions/1545501/competitors/509669/leaders"
+       },
+       "statistics": []
+      },
+      {
+       "id": "509668",
+       "uid": "s:200~e:1545501~c:1545501~t:509668",
+       "type": "team",
+       "order": 2,
+       "homeAway": "away",
+       "winner": "false",
+       "score": "4/0 (1/20 ov, target 158)",
+       "team": {
+        "id": "509668",
+        "uid": "s:200~t:509668",
+        "location": "Australia",
+        "name": "Brisbane Heat",
+        "abbreviation": "BH",
+        "displayName": "Brisbane Heat",
+        "shortDisplayName": "BH",
+        "isActive": true,
+        "countryCode": "AU",
+        "color": "#14c9e1",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/509668/brisbane-heat",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509668.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 20.0,
+         "isBatting": false,
+         "description": "complete",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 0,
+         "runs": 4,
+         "overs": 1.0,
+         "isBatting": true,
+         "description": "",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8044/events/1545501/competitions/1545501/competitors/509668/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "period": 2,
+      "session": "",
+      "featuredAthletes": [],
+      "summary": "Heat require 154 runs",
+      "type": {
+       "id": "0",
+       "description": "Live",
+       "detail": "Live",
+       "shortDetail": "Live",
+       "state": "in"
+      }
+     },
+     "odds": [],
+     "broadcasts": [],
+     "notes": [],
+     "situation": {},
+     "startDate": "2026-12-17T08:15Z",
+     "broadcast": "",
+     "geoBroadcasts": [],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "match",
+      "live",
+      "summary",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/8044/game/1545501/hobart-hurricanes-vs-brisbane-heat-4th-match-big-bash-league-2026-27",
+     "text": "Summary",
+     "shortText": "Summary",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "league",
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/8044/season/2026/big-bash-league",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "period": 2,
+    "session": "",
+    "summary": "Heat require 154 runs",
+    "type": {
+     "id": "0",
+     "description": "Live",
+     "detail": "Live",
+     "shortDetail": "Live",
+     "state": "in"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "Draft Kings",
+  "displayName": "Draft Kings",
+  "priority": 1
+ }
+}

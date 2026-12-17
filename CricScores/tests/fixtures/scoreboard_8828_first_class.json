@@ -1,0 +1,1556 @@
+{
+ "leagues": [
+  {
+   "id": "8828",
+   "uid": "s:200~l:8828",
+   "name": "Plunket Shield",
+   "abbreviation": "Plunket Shield",
+   "slug": "8828",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/leaguelogos/cricket/500/8828.png",
+     "width": 500,
+     "height": 500,
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": ""
+    }
+   ],
+   "classId": [
+    4
+   ],
+   "mappings": {
+    "contentlink": "8828",
+    "cricinfo": 1552524
+   },
+   "season": {},
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/8828/season/2026/8828",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "table",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/table/series/8828/season/2026/8828",
+     "text": "Table",
+     "shortText": "Table",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "records",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/records/index.html?id=503;type=trophy",
+     "text": "Records",
+     "shortText": "Records",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "fixtures",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/scores/series/8828/season/2026/8828",
+     "text": "Fixtures",
+     "shortText": "Fixtures",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "statistics",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/series/1552524.html?view=records",
+     "text": "Statistics",
+     "shortText": "Statistics",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "season",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/series/index.html?search=Plunket+Shield;view=season",
+     "text": "Season",
+     "shortText": "Season",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-11-19T00:00:00Z",
+   "calendarEndDate": "2027-03-29T00:00:00Z",
+   "calendar": [
+    "2026-11-19T00:00:00Z",
+    "2026-11-20T00:00:00Z",
+    "2026-11-21T00:00:00Z",
+    "2026-11-22T00:00:00Z",
+    "2026-11-27T00:00:00Z",
+    "2026-11-28T00:00:00Z",
+    "2026-11-29T00:00:00Z",
+    "2026-11-30T00:00:00Z",
+    "2026-12-07T00:00:00Z",
+    "2026-12-08T00:00:00Z",
+    "2026-12-09T00:00:00Z",
+    "2026-12-15T00:00:00Z",
+    "2026-12-16T00:00:00Z",
+    "2026-12-17T00:00:00Z",
+    "2026-12-18T00:00:00Z",
+    "2027-03-01T00:00:00Z",
+    "2027-03-02T00:00:00Z",
+    "2027-03-03T00:00:00Z",
+    "2027-03-04T00:00:00Z",
+    "2027-03-10T00:00:00Z",
+    "2027-03-11T00:00:00Z",
+    "2027-03-12T00:00:00Z",
+    "2027-03-13T00:00:00Z",
+    "2027-03-18T00:00:00Z",
+    "2027-03-19T00:00:00Z",
+    "2027-03-20T00:00:00Z",
+    "2027-03-21T00:00:00Z",
+    "2027-03-26T00:00:00Z",
+    "2027-03-27T00:00:00Z",
+    "2027-03-28T00:00:00Z",
+    "2027-03-29T00:00:00Z"
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "id": "2459",
+   "uid": "s:200~t:2459",
+   "location": "New Zealand",
+   "name": "Auckland",
+   "nickname": "Auckland",
+   "abbreviation": "AUCK",
+   "displayName": "Auckland",
+   "shortDisplayName": "AUCK",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2459.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2469",
+   "uid": "s:200~t:2469",
+   "location": "New Zealand",
+   "name": "Canterbury",
+   "nickname": "Canterbury",
+   "abbreviation": "CANT",
+   "displayName": "Canterbury",
+   "shortDisplayName": "CANT",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2469.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2482",
+   "uid": "s:200~t:2482",
+   "location": "New Zealand",
+   "name": "Central Districts",
+   "nickname": "Central Districts",
+   "abbreviation": "CD",
+   "displayName": "Central Districts",
+   "shortDisplayName": "CD",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2482.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2516",
+   "uid": "s:200~t:2516",
+   "location": "New Zealand",
+   "name": "Northern Districts",
+   "nickname": "Northern Districts",
+   "abbreviation": "ND",
+   "displayName": "Northern Districts",
+   "shortDisplayName": "ND",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2516.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2570",
+   "uid": "s:200~t:2570",
+   "location": "New Zealand",
+   "name": "Otago",
+   "nickname": "Otago",
+   "abbreviation": "OTAGO",
+   "displayName": "Otago",
+   "shortDisplayName": "OTAGO",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2570.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2600",
+   "uid": "s:200~t:2600",
+   "location": "New Zealand",
+   "name": "Wellington",
+   "nickname": "Wellington",
+   "abbreviation": "WELL",
+   "displayName": "Wellington",
+   "shortDisplayName": "WELL",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2600.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  }
+ ],
+ "standings": [
+  {
+   "team": {
+    "id": "2469",
+    "uid": "s:200~t:2469",
+    "location": "New Zealand",
+    "name": "Canterbury",
+    "abbreviation": "CANT",
+    "displayName": "Canterbury",
+    "shortDisplayName": "CANT",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2469.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/2469/canterbury",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 1,
+     "displayValue": "1"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 61,
+     "displayValue": "61"
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2516",
+    "uid": "s:200~t:2516",
+    "location": "New Zealand",
+    "name": "Northern Districts",
+    "abbreviation": "ND",
+    "displayName": "Northern Districts",
+    "shortDisplayName": "ND",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2516.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/2516/northern-districts",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 2,
+     "displayValue": "2"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 58,
+     "displayValue": "58"
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2482",
+    "uid": "s:200~t:2482",
+    "location": "New Zealand",
+    "name": "Central Districts",
+    "abbreviation": "CD",
+    "displayName": "Central Districts",
+    "shortDisplayName": "CD",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2482.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/2482/central-districts",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 3,
+     "displayValue": "3"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 41,
+     "displayValue": "41"
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2600",
+    "uid": "s:200~t:2600",
+    "location": "New Zealand",
+    "name": "Wellington",
+    "abbreviation": "WELL",
+    "displayName": "Wellington",
+    "shortDisplayName": "WELL",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2600.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/2600/wellington",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 4,
+     "displayValue": "4"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 31,
+     "displayValue": "31"
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2459",
+    "uid": "s:200~t:2459",
+    "location": "New Zealand",
+    "name": "Auckland",
+    "abbreviation": "AUCK",
+    "displayName": "Auckland",
+    "shortDisplayName": "AUCK",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2459.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/2459/auckland",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 5,
+     "displayValue": "5"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 26,
+     "displayValue": "26"
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2570",
+    "uid": "s:200~t:2570",
+    "location": "New Zealand",
+    "name": "Otago",
+    "abbreviation": "OTAGO",
+    "displayName": "Otago",
+    "shortDisplayName": "OTAGO",
+    "isNational": false,
+    "isActive": true,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2570.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "language": "en",
+      "rel": [
+       "clubhouse",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/team/_/id/2570/otago",
+      "text": "Clubhouse",
+      "shortText": "Clubhouse",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   },
+   "stats": [
+    {
+     "name": "rank",
+     "displayName": "rank",
+     "shortDisplayName": "R",
+     "description": "Rank",
+     "abbreviation": "R",
+     "type": "rank",
+     "value": 6,
+     "displayValue": "6"
+    },
+    {
+     "name": "matchPoints",
+     "displayName": "Points",
+     "shortDisplayName": "Pts",
+     "description": "Number of points awarded.",
+     "abbreviation": "PT",
+     "type": "matchpoints",
+     "value": 19,
+     "displayValue": "19"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "1552542",
+   "uid": "s:200~e:1552542",
+   "date": "2026-12-14T21:30Z",
+   "endDate": "2026-12-18T23:59Z",
+   "name": "Central Districts v Auckland",
+   "shortName": "CD v AUCK",
+   "description": "10th Match, Plunket Shield at Napier, Dec 15-18 2026",
+   "season": {
+    "year": 2026,
+    "type": 8828
+   },
+   "competitions": [
+    {
+     "id": "1552542",
+     "uid": "s:200~e:1552542~c:1552542",
+     "description": "10th Match",
+     "shortDescription": "10th Match,  at Napier",
+     "date": "2026-12-14T21:30Z",
+     "endDate": "2026-12-18T23:59Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "attendance": 0,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "fastcastAvailable": false,
+     "recent": true,
+     "class": {
+      "internationalClassId": "0",
+      "generalClassId": "4",
+      "generalClassCard": "First-class",
+      "name": "First-class matches",
+      "eventType": "Test"
+     },
+     "venue": {
+      "id": "58857",
+      "fullName": "McLean Park, Napier",
+      "address": {
+       "city": "Napier",
+       "state": "",
+       "country": "New Zealand",
+       "summary": ""
+      },
+      "capacity": 10500,
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2482",
+       "uid": "s:200~e:1552542~c:1552542~t:2482",
+       "type": "team",
+       "order": 2,
+       "homeAway": "home",
+       "winner": "false",
+       "score": "127 & 253/7 (96 ov, target 282)",
+       "team": {
+        "id": "2482",
+        "uid": "s:200~t:2482",
+        "location": "New Zealand",
+        "name": "Central Districts",
+        "abbreviation": "CD",
+        "displayName": "Central Districts",
+        "shortDisplayName": "CD",
+        "isActive": true,
+        "countryCode": "NZ",
+        "color": "#357203",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2482/central-districts",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2482.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 47.4,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 10,
+         "runs": 127,
+         "overs": 36.5,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 3,
+         "value": 3,
+         "displayValue": 3,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 83.1,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 4,
+         "value": 4,
+         "displayValue": 4,
+         "wickets": 7,
+         "runs": 253,
+         "overs": 96.0,
+         "isBatting": true,
+         "description": "",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8828/events/1552542/competitions/1552542/competitors/2482/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      },
+      {
+       "id": "2459",
+       "uid": "s:200~e:1552542~c:1552542~t:2459",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": "false",
+       "score": "147 & 261",
+       "team": {
+        "id": "2459",
+        "uid": "s:200~t:2459",
+        "location": "New Zealand",
+        "name": "Auckland",
+        "abbreviation": "AUCK",
+        "displayName": "Auckland",
+        "shortDisplayName": "AUCK",
+        "isActive": true,
+        "countryCode": "NZ",
+        "color": "#11088c",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2459/auckland",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2459.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 10,
+         "runs": 147,
+         "overs": 47.4,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 36.5,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 3,
+         "value": 3,
+         "displayValue": 3,
+         "wickets": 10,
+         "runs": 261,
+         "overs": 83.1,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 4,
+         "value": 4,
+         "displayValue": 4,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 96.0,
+         "isBatting": false,
+         "description": "",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8828/events/1552542/competitions/1552542/competitors/2459/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "period": 4,
+      "session": "Day 3",
+      "featuredAthletes": [],
+      "summary": "Central D require 29 runs",
+      "type": {
+       "id": "112",
+       "description": "Stumps",
+       "detail": "Live",
+       "shortDetail": "Live",
+       "state": "in"
+      }
+     },
+     "odds": [],
+     "broadcasts": [],
+     "notes": [],
+     "situation": {},
+     "startDate": "2026-12-14T21:30Z",
+     "broadcast": "",
+     "geoBroadcasts": [],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "match",
+      "live",
+      "summary",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/8828/game/1552542/central-districts-vs-auckland-10th-match-plunket-shield-2026-27",
+     "text": "Summary",
+     "shortText": "Summary",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "league",
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/8828/season/2026/plunket-shield",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "period": 4,
+    "session": "Day 3",
+    "summary": "Central D require 29 runs",
+    "type": {
+     "id": "112",
+     "description": "Stumps",
+     "detail": "Live",
+     "shortDetail": "Live",
+     "state": "in"
+    }
+   }
+  },
+  {
+   "id": "1552543",
+   "uid": "s:200~e:1552543",
+   "date": "2026-12-14T21:30Z",
+   "endDate": "2026-12-17T23:59Z",
+   "name": "Canterbury v Wellington",
+   "shortName": "CANT v WELL",
+   "description": "11th Match, Plunket Shield at Christchurch, Dec 15-17 2026",
+   "season": {
+    "year": 2026,
+    "type": 8828
+   },
+   "competitions": [
+    {
+     "id": "1552543",
+     "uid": "s:200~e:1552543~c:1552543",
+     "description": "11th Match",
+     "shortDescription": "11th Match,  at Christchurch",
+     "date": "2026-12-14T21:30Z",
+     "endDate": "2026-12-17T23:59Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "attendance": 0,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "fastcastAvailable": false,
+     "recent": true,
+     "class": {
+      "internationalClassId": "0",
+      "generalClassId": "4",
+      "generalClassCard": "First-class",
+      "name": "First-class matches",
+      "eventType": "Test"
+     },
+     "venue": {
+      "id": "58810",
+      "fullName": "Hagley Oval, Christchurch",
+      "address": {
+       "city": "Christchurch",
+       "state": "",
+       "country": "New Zealand",
+       "summary": ""
+      },
+      "capacity": 18000,
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2469",
+       "uid": "s:200~e:1552543~c:1552543~t:2469",
+       "type": "team",
+       "order": 2,
+       "homeAway": "home",
+       "winner": "true",
+       "score": "303 & 72/1 (17.4 ov, target 72)",
+       "team": {
+        "id": "2469",
+        "uid": "s:200~t:2469",
+        "location": "New Zealand",
+        "name": "Canterbury",
+        "abbreviation": "CANT",
+        "displayName": "Canterbury",
+        "shortDisplayName": "CANT",
+        "isActive": true,
+        "countryCode": "NZ",
+        "color": "#f70808",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2469/canterbury",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2469.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 70.2,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 10,
+         "runs": 303,
+         "overs": 102.3,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 3,
+         "value": 3,
+         "displayValue": 3,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 58.1,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 4,
+         "value": 4,
+         "displayValue": 4,
+         "wickets": 1,
+         "runs": 72,
+         "overs": 17.4,
+         "isBatting": true,
+         "description": "target reached",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8828/events/1552543/competitions/1552543/competitors/2469/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      },
+      {
+       "id": "2600",
+       "uid": "s:200~e:1552543~c:1552543~t:2600",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": "false",
+       "score": "235 & 139",
+       "team": {
+        "id": "2600",
+        "uid": "s:200~t:2600",
+        "location": "New Zealand",
+        "name": "Wellington",
+        "abbreviation": "WELL",
+        "displayName": "Wellington",
+        "shortDisplayName": "WELL",
+        "isActive": true,
+        "countryCode": "NZ",
+        "color": "#f0a505",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2600/wellington",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2600.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 10,
+         "runs": 235,
+         "overs": 70.2,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 102.3,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 3,
+         "value": 3,
+         "displayValue": 3,
+         "wickets": 10,
+         "runs": 139,
+         "overs": 58.1,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 4,
+         "value": 4,
+         "displayValue": 4,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 17.4,
+         "isBatting": false,
+         "description": "target reached",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8828/events/1552543/competitions/1552543/competitors/2600/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "period": 4,
+      "featuredAthletes": [],
+      "summary": "Canterbury won by 9 wkts",
+      "type": {
+       "id": "1",
+       "description": "Result",
+       "detail": "Final",
+       "shortDetail": "Final",
+       "state": "post"
+      }
+     },
+     "broadcasts": [],
+     "notes": [],
+     "startDate": "2026-12-14T21:30Z",
+     "broadcast": "",
+     "geoBroadcasts": [],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "scorecard",
+      "match",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/8828/scorecard/1552543/canterbury-vs-wellington-11th-match-plunket-shield-2026-27",
+     "text": "Scorecard",
+     "shortText": "Scorecard",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "match",
+      "live",
+      "summary",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/8828/game/1552543/canterbury-vs-wellington-11th-match-plunket-shield-2026-27",
+     "text": "Summary",
+     "shortText": "Summary",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "league",
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/8828/season/2026/plunket-shield",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "period": 4,
+    "summary": "Canterbury won by 9 wkts",
+    "type": {
+     "id": "1",
+     "description": "Result",
+     "detail": "Final",
+     "shortDetail": "Final",
+     "state": "post"
+    }
+   }
+  },
+  {
+   "id": "1552544",
+   "uid": "s:200~e:1552544",
+   "date": "2026-12-14T21:30Z",
+   "endDate": "2026-12-17T23:59Z",
+   "name": "Otago v Northern Districts",
+   "shortName": "OTAGO v ND",
+   "description": "12th Match, Plunket Shield at Dunedin, Dec 15-17 2026",
+   "season": {
+    "year": 2026,
+    "type": 8828
+   },
+   "competitions": [
+    {
+     "id": "1552544",
+     "uid": "s:200~e:1552544~c:1552544",
+     "description": "12th Match",
+     "shortDescription": "12th Match,  at Dunedin",
+     "date": "2026-12-14T21:30Z",
+     "endDate": "2026-12-17T23:59Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "attendance": 0,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "fastcastAvailable": false,
+     "recent": true,
+     "class": {
+      "internationalClassId": "0",
+      "generalClassId": "4",
+      "generalClassCard": "First-class",
+      "name": "First-class matches",
+      "eventType": "Test"
+     },
+     "venue": {
+      "id": "58827",
+      "fullName": "University Oval, Dunedin",
+      "address": {
+       "city": "Dunedin",
+       "state": "",
+       "country": "New Zealand",
+       "summary": ""
+      },
+      "capacity": 4500,
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2570",
+       "uid": "s:200~e:1552544~c:1552544~t:2570",
+       "type": "team",
+       "order": 1,
+       "homeAway": "home",
+       "winner": "false",
+       "score": "291 & 140",
+       "team": {
+        "id": "2570",
+        "uid": "s:200~t:2570",
+        "location": "New Zealand",
+        "name": "Otago",
+        "abbreviation": "OTAGO",
+        "displayName": "Otago",
+        "shortDisplayName": "OTAGO",
+        "isActive": true,
+        "countryCode": "NZ",
+        "color": "#dbd406",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2570/otago",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2570.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 10,
+         "runs": 291,
+         "overs": 84.2,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 94.4,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 3,
+         "value": 3,
+         "displayValue": 3,
+         "wickets": 10,
+         "runs": 140,
+         "overs": 57.5,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 4,
+         "value": 4,
+         "displayValue": 4,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 3.4,
+         "isBatting": false,
+         "description": "target reached",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8828/events/1552544/competitions/1552544/competitors/2570/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      },
+      {
+       "id": "2516",
+       "uid": "s:200~e:1552544~c:1552544~t:2516",
+       "type": "team",
+       "order": 2,
+       "homeAway": "away",
+       "winner": "true",
+       "score": "411 & 25/0 (3.4 ov, target 21)",
+       "team": {
+        "id": "2516",
+        "uid": "s:200~t:2516",
+        "location": "New Zealand",
+        "name": "Northern Districts",
+        "abbreviation": "ND",
+        "displayName": "Northern Districts",
+        "shortDisplayName": "ND",
+        "isActive": true,
+        "countryCode": "NZ",
+        "color": "#950909",
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2516/northern-districts",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2516.png",
+        "logoDark": ""
+       },
+       "linescores": [
+        {
+         "period": 1,
+         "value": 1,
+         "displayValue": 1,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 84.2,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 2,
+         "value": 2,
+         "displayValue": 2,
+         "wickets": 10,
+         "runs": 411,
+         "overs": 94.4,
+         "isBatting": true,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 3,
+         "value": 3,
+         "displayValue": 3,
+         "wickets": 0,
+         "runs": 0,
+         "overs": 57.5,
+         "isBatting": false,
+         "description": "all out",
+         "isCurrent": 0
+        },
+        {
+         "period": 4,
+         "value": 4,
+         "displayValue": 4,
+         "wickets": 0,
+         "runs": 25,
+         "overs": 3.4,
+         "isBatting": true,
+         "description": "target reached",
+         "isCurrent": 1
+        }
+       ],
+       "leaders": {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/8828/events/1552544/competitions/1552544/competitors/2516/leaders"
+       },
+       "statistics": [],
+       "records": [
+        {
+         "name": "Total",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": ""
+        }
+       ]
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "period": 4,
+      "featuredAthletes": [],
+      "summary": "Northern Dis won by 10 wkts",
+      "type": {
+       "id": "1",
+       "description": "Result",
+       "detail": "Final",
+       "shortDetail": "Final",
+       "state": "post"
+      }
+     },
+     "broadcasts": [],
+     "notes": [],
+     "startDate": "2026-12-14T21:30Z",
+     "broadcast": "",
+     "geoBroadcasts": [],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "scorecard",
+      "match",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/8828/scorecard/1552544/otago-vs-northern-districts-12th-match-plunket-shield-2026-27",
+     "text": "Scorecard",
+     "shortText": "Scorecard",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "boxscore",
+      "match",
+      "live",
+      "summary",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/8828/game/1552544/otago-vs-northern-districts-12th-match-plunket-shield-2026-27",
+     "text": "Summary",
+     "shortText": "Summary",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en",
+     "rel": [
+      "event",
+      "league",
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/8828/season/2026/plunket-shield",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "period": 4,
+    "summary": "Northern Dis won by 10 wkts",
+    "type": {
+     "id": "1",
+     "description": "Result",
+     "detail": "Final",
+     "shortDetail": "Final",
+     "state": "post"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "Draft Kings",
+  "displayName": "Draft Kings",
+  "priority": 1
+ }
+}

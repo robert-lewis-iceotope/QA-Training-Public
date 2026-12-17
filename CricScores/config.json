@@ -1,0 +1,11 @@
+{
+    "league_id": "24198",
+    "team_filter": "England",
+    "output_file": "cricket_report.txt",
+    "match_status": "all",
+    "min_innings_total": 0,
+    "timezone": "Europe/London",
+    "log_file": "automation.log",
+    "log_level": "INFO",
+    "request_timeout": 10
+}

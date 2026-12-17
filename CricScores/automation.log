@@ -1,0 +1,24 @@
+2026-12-17 10:47:10,105 INFO    cricket_monitor: Script started (version 0.1.0, config: ...\CricScores\config.json)
+2026-12-17 10:47:10,106 INFO    cricket_monitor: Competition selected: league 24198
+2026-12-17 10:47:10,505 INFO    cricket_monitor: Matches processed: 1 found in England tour of South Africa 2026/27, 1 kept (rules: team)
+2026-12-17 10:47:10,511 INFO    cricket_monitor: Output file created: ...\CricScores\cricket_report.txt
+2026-12-17 10:47:10,524 INFO    cricket_monitor: Script finished: success in 0.4 s
+2026-12-17 10:47:11,184 INFO    cricket_monitor: Script started (version 0.1.0, config: ...\CricScores\config.json)
+2026-12-17 10:47:11,185 INFO    cricket_monitor: Competition selected: league 99999999
+2026-12-17 10:47:11,454 ERROR   cricket_monitor: ESPN has no scoreboard for league ID 99999999. League IDs change from one series to the next: run with --list-competitions to see the current ones.
+2026-12-17 10:47:11,462 INFO    cricket_monitor: Script finished: failed after 0.3 s
+2026-12-17 10:47:14,096 INFO    cricket_monitor: Script started (version 0.1.0, config: ...\CricScores\config.json)
+2026-12-17 10:47:14,097 INFO    cricket_monitor: Competition selected: league 24198
+2026-12-17 10:47:14,408 INFO    cricket_monitor: Matches processed: 1 found in England tour of South Africa 2026/27, 1 kept (rules: team)
+2026-12-17 10:47:14,415 INFO    cricket_monitor: Output file created: ...\CricScores\cricket_report.txt
+2026-12-17 10:47:14,418 INFO    cricket_monitor: Script finished: success in 0.3 s
+2026-12-17 10:54:27,519 INFO    cricket_monitor: Script started (version 0.1.0, config: ...\CricScores\config.json)
+2026-12-17 10:54:27,519 INFO    cricket_monitor: Competition selected: league 24198
+2026-12-17 10:54:28,164 INFO    cricket_monitor: Matches processed: 1 found in England tour of South Africa 2026/27, 1 kept (rules: team)
+2026-12-17 10:54:28,167 INFO    cricket_monitor: Output file created: ...\CricScores\cricket_report.txt
+2026-12-17 10:54:28,168 INFO    cricket_monitor: Script finished: success in 0.7 s
+2026-12-17 10:54:57,246 INFO    cricket_monitor: Script started (version 0.1.0, config: ...\CricScores\config.json)
+2026-12-17 10:54:57,246 INFO    cricket_monitor: Competition selected: league 24198
+2026-12-17 10:54:57,556 INFO    cricket_monitor: Matches processed: 1 found in England tour of South Africa 2026/27, 1 kept (rules: team)
+2026-12-17 10:54:57,558 INFO    cricket_monitor: Output file created: ...\CricScores\cricket_report.txt
+2026-12-17 10:54:57,559 INFO    cricket_monitor: Script finished: success in 0.3 s

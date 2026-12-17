@@ -1,0 +1,24 @@
+Cricket Score Monitor: test results
+Run:      17 Dec 2026 10:49 UTC+00:00
+Version:  cricscores 0.1.0, Python 3.14.7
+Leagues:  24198 (England tour of South Africa 2026/27) from config.json;
+          8828 (Plunket Shield) from the header feed
+Teams:    England (valid), Atlantis XI (invalid)
+
+Test                                    Result  Detail
+--------------------------------------  ------  ----------------------------------------
+Unit tests (offline, saved ESPN data)   Pass    122 run, 0 failed
+API returned data                       Pass    league 24198: 1 of 1 matches; exit 0
+API returned data (second competition)  Pass    league 8828: 3 of 3 matches; exit 0
+Report created                          Pass    cricket_report.txt written with header and match details
+Configuration loaded                    Pass    league_id and timezone (Europe/London) taken from config.json
+Team filter worked (valid team)         Pass    England: 1 of 1 matches, each involving England
+Team filter worked (invalid team)       Pass    Atlantis XI: 0 of 1 matches; report lists the real teams; warning logged
+Business rule: match_status             Pass    in_progress: 1 of 1 matches
+Invalid league ID handled               Pass    league 99999999: exit 1; ERROR: ESPN has no scoreboard for league ID 99999999. League IDs change from one series to the next: run with --list-competitions to see the current ones.; previous report left unchanged
+Out-of-date league ID handled           Pass    league 8048: report says: ESPN lists no current matches for Indian Premier League.
+Missing configuration file handled      Pass    exit 1; ERROR: Configuration problem: Configuration file not found: missing-config.json. Create it (README.md has an example) or name another file with --config.; recorded in the default automation.log
+Invalid configuration handled           Pass    exit 1; the error names the unknown key team_fliter and lists the valid settings
+Activity logged                         Pass    automation.log has: Script started, Competition selected, Matches processed, Output file created, Script finished
+
+Summary: 13 of 13 checks passed.
